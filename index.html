@@ -25,7 +25,7 @@ $('halo').textContent='Halo, '+(data.nama||session.user.email);$('peran').textCo
 if(data.peran!=='siswa'&&$('bank').hidden){$('bank').hidden=false;buka()}else if(data.peran==='siswa')$('bank').hidden=true}
 $('masuk').onclick=async()=>{say('Memproses…');const{error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pw').value});say(error?error.message:'');tampil()};
 $('daftar').onclick=async()=>{if(!$('nama').value.trim()||$('pw').value.length<8){say('Isi nama dan password minimal 8 karakter.');return}
-const{error}=await db.auth.signUp({email:$('email').value.trim(),password:$('pw').value,options:{data:{nama:$('nama').value.trim()},emailRedirectTo:location.origin}});say(error?error.message:'Cek email untuk verifikasi.');tampil()};
+const{error}=await db.auth.signUp({email:$('email').value.trim(),password:$('pw').value,options:{data:{nama:$('nama').value.trim()},emailRedirectTo:location.origin+location.pathname}});say(error?error.message:'Cek email untuk verifikasi.');tampil()};
 $('keluar').onclick=async()=>{await db.auth.signOut();say('');tampil()};
 tampil();
 </script><script src="ujian.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script src="perpus.js"></script><script src="lengkap.js"></script><script src="tema.js"></script><script src="log.js"></script><script src="nav.js"></script><script src="fitur.js"></script></body></html>
