@@ -44,4 +44,9 @@ const h=document.createElement('style');h.textContent=`html{scroll-behavior:smoo
 .c,.k,.t,#auth,details{backdrop-filter:blur(12px) saturate(150%)!important;-webkit-backdrop-filter:blur(12px) saturate(150%)!important}.t,.k{content-visibility:auto;contain-intrinsic-size:auto 220px}#menu{will-change:transform}
 body.ujian::before{animation:none!important}body.ujian .c,body.ujian dialog{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0e2a5c!important}
 body.ujian .soal{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body.ujian textarea{-webkit-user-select:text;user-select:text}`;document.head.append(h);
+
+const tp=document.createElement('div');tp.id='tp';$('ed').before(tp);
+const total=()=>{try{const p=JSON.parse($('ed').contentWindow.eval('JSON.stringify(data.map(q=>+q.point||0))')),t=p.reduce((a,b)=>a+b,0);tp.innerHTML=`Total poin: <b>${t}</b> dari ${p.length} soal`+(t===100?' ✓':t>100?' (melebihi 100)':' (belum 100)')}catch(e){}};
+$('ed').addEventListener('load',()=>{const d=$('ed').contentDocument;if(!d?.body)return;['input','change','click'].forEach(t=>d.addEventListener(t,()=>setTimeout(total,50)));total()});
+const tps=document.createElement('style');tps.textContent='#tp{margin:8px 0;padding:8px 14px;border-radius:14px;background:#ffffff1f;border:1px solid #fff4;width:fit-content}.lb h3{margin-top:0}';document.head.append(tps);
 })();

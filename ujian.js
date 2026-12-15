@@ -64,10 +64,11 @@ async function guru(){
  const M=[...$('mapel').options].map(o=>o.value);
  const{data:pk,error}=await db.from('paket').select('id,nama,masuk,buka').order('nama');if(error){say(error.message);return}
  const{data:hs}=await db.from('sesi').select('nama,nilai,selesai,warn,log,paket');
- box.innerHTML=`<div class="c"><b>Buat paket</b><select id="pm">${M.map(m=>`<option>${m}</option>`).join('')}</select><button id="am">Ambil soal</button><div id="ps"></div><input id="pa" placeholder="Nama paket"><textarea id="pp" placeholder="Pesan untuk peserta"></textarea><label>Jadwal mulai<input type="datetime-local" id="pj"></label><label>Durasi (menit)<input type="number" id="pd" value="60" min="1"></label><label>Rilis nilai<input type="datetime-local" id="pr"></label><label><input type="checkbox" id="ac" checked> Acak soal</label><button id="sp">Simpan paket</button></div>`+pk.map(p=>`<div class="c"><b>${esc(p.nama)}</b><p>Masuk: ${p.masuk}<br>Pelanggaran: ${p.buka}</p>${(hs||[]).filter(h=>h.paket===p.id).map(h=>`<p>${esc(h.nama)}: ${h.selesai?h.nilai:'mengerjakan'} · ${h.log.length} pelanggaran</p>`).join('')}</div>`).join('')+'<button id="rf">Muat ulang hasil</button>';
+ box.innerHTML=`<div class="c"><b>Buat paket</b><select id="pm">${M.map(m=>`<option>${m}</option>`).join('')}</select><button id="am">Ambil soal</button><div id="ps"></div><div id="tot"></div><input id="pa" placeholder="Nama paket"><textarea id="pp" placeholder="Pesan untuk peserta"></textarea><label>Jadwal mulai<input type="datetime-local" id="pj"></label><label>Durasi (menit)<input type="number" id="pd" value="60" min="1"></label><label>Rilis nilai<input type="datetime-local" id="pr"></label><label><input type="checkbox" id="ac" checked> Acak soal</label><button id="sp">Simpan paket</button></div>`+pk.map(p=>`<div class="c"><b>${esc(p.nama)}</b><p>Masuk: ${p.masuk}<br>Pelanggaran: ${p.buka}</p>${(hs||[]).filter(h=>h.paket===p.id).map(h=>`<p>${esc(h.nama)}: ${h.selesai?h.nilai:'mengerjakan'} · ${h.log.length} pelanggaran</p>`).join('')}</div>`).join('')+'<button id="rf">Muat ulang hasil</button>';
  let qs=[],mp='';
+ const hit=()=>{const t=[...q$('#ps').querySelectorAll(':checked')].reduce((a,c)=>a+(+qs[c.value]?.point||0),0);q$('#tot').textContent='Total poin dipilih: '+t+(t===100?' ✓':t>100?' (melebihi 100)':' (belum 100)')};q$('#ps').addEventListener('change',hit);
  q$('#am').onclick=async()=>{mp=q$('#pm').value;const{data}=await db.from('bank_soal').select('isi').eq('mapel',mp).maybeSingle();qs=data?.isi||[];
-  q$('#ps').innerHTML=qs.map((q,k)=>`<label style="display:block"><input type="checkbox" value="${k}" checked> ${k+1}. ${esc(q.text.replace(/<[^>]*>/g,' ').slice(0,60))}</label>`).join('')||'Bank soal kosong'};
+  q$('#ps').innerHTML=qs.map((q,k)=>`<label style="display:block"><input type="checkbox" value="${k}" checked> ${k+1}. ${esc(q.text.replace(/<[^>]*>/g,' ').slice(0,60))}</label>`).join('')||'Bank soal kosong';hit()};
  q$('#sp').onclick=async()=>{const soal=[...q$('#ps').querySelectorAll(':checked')].map(c=>qs[c.value]),nama=q$('#pa').value.trim(),iso=id=>(q$(id).value?new Date(q$(id).value):new Date()).toISOString();
   if(!nama||!soal.length){say('Ambil soal dan isi nama paket');return}
   const{error}=await db.from('paket').insert({nama,mapel:mp,pesan:q$('#pp').value,durasi:+q$('#pd').value||60,mulai:iso('#pj'),rilis:iso('#pr'),acak:q$('#ac').checked,soal});
@@ -97,4 +98,12 @@ addEventListener('beforeprint',()=>ex&&langgar('Mencoba mencetak'));
 addEventListener('popstate',()=>{if(ex){history.pushState({u:1},'');langgar('Menekan tombol kembali')}});
 addEventListener('beforeunload',e=>{if(ex&&!ex.kunci){e.preventDefault();e.returnValue=''}});
 ['copy','cut','paste','contextmenu'].forEach(t=>document.addEventListener(t,()=>catat('Mencoba '+(t==='contextmenu'?'menu tahan lama':'salin atau tempel'))));
+
+setInterval(()=>{if(!ex||ex.kunci)return;if(!document.hasFocus())langgar('Layar tertutup aplikasi lain');
+ if(document.visibilityState!=='visible')langgar('Meninggalkan halaman');
+ if(document.fullscreenElement&&!('ontouchstart' in window)&&(outerWidth-innerWidth>100||outerHeight-innerHeight>120))langgar('Panel atau jendela lain terdeteksi')},250);
+const tabId=Math.random().toString(36).slice(2);
+setInterval(()=>{if(ex&&!ex.kunci)try{localStorage.setItem('zlive',JSON.stringify({id:tabId,t:Date.now()}))}catch(e){}},1000);
+addEventListener('storage',e=>{if(e.key!=='zlive'||!ex||ex.kunci)return;try{if(JSON.parse(e.newValue).id!==tabId)langgar('Ujian dibuka di tab lain')}catch(x){}});
+document.documentElement.addEventListener('mouseleave',()=>{if(matchMedia('(pointer:fine)').matches)catat('Kursor keluar dari jendela ujian')});
 })();
