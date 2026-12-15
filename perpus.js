@@ -17,7 +17,7 @@ q('#tt').onmousedown=e=>e.preventDefault();
 q('#tt').onclick=e=>{const b=e.target.closest('button');if(b)cmd(b.dataset.c,b.dataset.v)};
 q('#ft').onchange=e=>shrink(e.target.files[0],s=>cmd('insertImage',s));
 q('#bn').onchange=e=>shrink(e.target.files[0],s=>cover=s);
-ed.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))};
+ed.onpaste=e=>{e.preventDefault();document.execCommand('insertHTML',false,window.bersihTempel(e.clipboardData.getData('text/html'),e.clipboardData.getData('text/plain')));window.renderTex(ed)};
 q('#plus').onclick=()=>q('#fm').hidden=!q('#fm').hidden;
 async function muat(){const jenis=q('#jn').value;q('#plus').hidden=jenis==='Latihan soal'&&!guru;if(q('#plus').hidden)q('#fm').hidden=true;
  const{data,error}=await db.from('tulisan').select('*').eq('jenis',jenis).order('dibuat',{ascending:false}).limit(20);
@@ -33,7 +33,7 @@ async function muat(){const jenis=q('#jn').value;q('#plus').hidden=jenis==='Lati
 q('#jn').onchange=()=>{info('');muat()};
 q('#kr').onclick=async()=>{const judul=q('#jd').value.trim(),penulis=q('#pn').value.trim(),link=q('#ln').value.trim();
  if(!judul||!penulis||!q('#tj').checked||(!ed.textContent.trim()&&!ed.querySelector('img')&&!link)){info('Lengkapi judul, nama, isi, dan centang pernyataan.');return}
- q('#kr').disabled=true;const{error}=await db.from('tulisan').insert({jenis:q('#jn').value,judul,penulis,link,cover,isi:clean(ed.innerHTML),ok:guru});q('#kr').disabled=false;
+ q('#kr').disabled=true;const{error}=await db.from('tulisan').insert({jenis:q('#jn').value,judul,penulis,link,cover,isi:clean(window.stripTex(ed.innerHTML)),ok:guru});q('#kr').disabled=false;
  if(error){info('Gagal: '+error.message);return}
  ed.innerHTML='';cover='';range=null;q('#jd').value=q('#ln').value=q('#bn').value=q('#ft').value='';q('#tj').checked=false;q('#fm').hidden=true;info(guru?'Sudah terbit.':'Terkirim, menunggu persetujuan guru.');muat()};
 db.auth.onAuthStateChange((ev,s)=>setTimeout(async()=>{if(!s){uid=null;q('#ls').innerHTML='';return}if(uid===s.user.id)return;uid=s.user.id;
