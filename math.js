@@ -49,4 +49,5 @@ const tp=document.createElement('div');tp.id='tp';$('ed').before(tp);
 const total=()=>{try{const p=JSON.parse($('ed').contentWindow.eval('JSON.stringify(data.map(q=>+q.point||0))')),t=p.reduce((a,b)=>a+b,0);tp.innerHTML=`Total poin: <b>${t}</b> dari ${p.length} soal`+(t===100?' ✓':t>100?' (melebihi 100)':' (belum 100)')}catch(e){}};
 $('ed').addEventListener('load',()=>{const d=$('ed').contentDocument;if(!d?.body)return;['input','change','click'].forEach(t=>d.addEventListener(t,()=>setTimeout(total,50)));total()});
 const tps=document.createElement('style');tps.textContent='#tp{margin:8px 0;padding:8px 14px;border-radius:14px;background:#ffffff1f;border:1px solid #fff4;width:fit-content}.lb h3{margin-top:0}';document.head.append(tps);
+const t2=document.createElement('style');t2.textContent='body::before{animation:none!important}.c,.k,.t{animation:none!important}.t,.k{content-visibility:visible!important}';document.head.append(t2);
 })();

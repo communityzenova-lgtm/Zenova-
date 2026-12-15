@@ -21,7 +21,7 @@ ed.onpaste=e=>{e.preventDefault();document.execCommand('insertHTML',false,window
 q('#plus').onclick=()=>q('#fm').hidden=!q('#fm').hidden;
 async function muat(){const jenis=q('#jn').value;q('#plus').hidden=jenis==='Latihan soal'&&!guru;if(q('#plus').hidden)q('#fm').hidden=true;
  const{data,error}=await db.from('tulisan').select('*').eq('jenis',jenis).order('dibuat',{ascending:false}).limit(20);
- if(error){info(error.message);return}if(jenis!==q('#jn').value)return;
+ if(error){info(error.message);return}if(jenis!==q('#jn').value)return;const sig=jenis+JSON.stringify(data);if(sig===q('#ls')._sig)return;q('#ls')._sig=sig;
  q('#ls').replaceChildren(...data.map(d=>{const a=document.createElement('article');a.className='t';
   const h=document.createElement('h3');h.textContent=d.judul;const w=document.createElement('small');w.textContent='Oleh '+d.penulis+(d.ok?'':' (menunggu persetujuan)');
   const b=document.createElement('div');b.innerHTML=clean((d.cover?`<img src="${encodeURI(d.cover)}" alt="">`:'')+d.isi);a.append(h,w,b);
@@ -30,6 +30,7 @@ async function muat(){const jenis=q('#jn').value;q('#plus').hidden=jenis==='Lati
    if(!d.ok)tombol('Setujui',async()=>{await db.from('tulisan').update({ok:true}).eq('id',d.id);muat()});
    let yakin=false;tombol('Hapus',async e=>{if(!yakin){yakin=true;e.target.textContent='Tekan lagi untuk hapus';return}await db.from('tulisan').delete().eq('id',d.id);muat()})}
   return a}));if(!data.length)q('#ls').textContent='Belum ada tulisan.'}
+window.muatPerpus=muat;
 q('#jn').onchange=()=>{info('');muat()};
 q('#kr').onclick=async()=>{const judul=q('#jd').value.trim(),penulis=q('#pn').value.trim(),link=q('#ln').value.trim();
  if(!judul||!penulis||!q('#tj').checked||(!ed.textContent.trim()&&!ed.querySelector('img')&&!link)){info('Lengkapi judul, nama, isi, dan centang pernyataan.');return}

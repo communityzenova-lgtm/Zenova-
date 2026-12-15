@@ -13,4 +13,5 @@ lupa.onclick=async()=>{const e=$('email').value.trim();if(!e){say('Isi email dul
 db.auth.onAuthStateChange(ev=>{if(ev!=='PASSWORD_RECOVERY')return;
  const d=document.createElement('dialog');d.innerHTML='<p>Buat password baru (minimal 8 karakter)</p><input type="password"><button>Simpan</button><p></p>';document.body.append(d);d.showModal();
  d.querySelector('button').onclick=async()=>{const p=d.querySelector('input').value;if(p.length<8)return;const{error}=await db.auth.updateUser({password:p});if(error)d.querySelector('p:last-child').textContent=error.message;else{d.close();say('Password diganti.')}}});
+window.jaga=el=>{const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(el,'innerHTML',{get(){return d.get.call(this)},set(v){if(this._h===v)return;this._h=v;d.set.call(this,v)}})};
 })();

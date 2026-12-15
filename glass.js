@@ -1,7 +1,7 @@
 (()=>{
 let jalan=0,tombol=null,waktu=0;
 const asli=window.fetch.bind(window),bar=document.createElement('div');bar.id='bar';
-window.fetch=async(...a)=>{jalan++;bar.classList.add('on');const b=Date.now()-waktu<400?tombol:null;b?.classList.add('muat');
+window.fetch=async(...a)=>{jalan++;Date.now()-waktu<2000&&bar.classList.add('on');const b=Date.now()-waktu<400?tombol:null;b?.classList.add('muat');
  try{return await asli(...a)}finally{b?.classList.remove('muat');if(!--jalan)bar.classList.remove('on')}};
 const css=`
 :root{color-scheme:dark}

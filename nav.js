@@ -5,7 +5,7 @@ const css=document.createElement('style');css.textContent=`button{transition:tra
 .muncul{animation:m .25s}@keyframes m{from{opacity:0;transform:translateY(10px)}}body.ujian h1,body.ujian #logo{display:none}body.ujian iframe{height:80vh!important}#jn,#pp h2{display:none}`;document.head.append(css);
 const menu=document.createElement('nav');menu.id='menu';
 const panel=document.createElement('div');document.querySelector('main').append(panel);
-panel.innerHTML='<div id="ep"></div><div id="dp"></div>';$('dash').before(menu);
+panel.innerHTML='<div id="ep"></div><div id="dp"></div>';window.jaga($('dp'));$('dash').before(menu);
 let tab='Beranda',peran='';
 function atur(){
  const ujian=$('dash').hidden&&$('auth').hidden,masuk=!$('dash').hidden;document.body.classList.toggle('ujian',ujian);

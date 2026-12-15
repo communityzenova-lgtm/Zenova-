@@ -17,9 +17,11 @@ window.analisis=async id=>{const{data:p}=await db.from('paket').select('nama,soa
  const baris=p.soal.map((q,i)=>{if(!['pg','pgk','kat'].includes(q.type))return`Soal ${i+1}: tidak dihitung otomatis`;const benar=S.filter(s=>{const a=s.jawab[i];if(a==null)return false;return q.type==='pg'?a===q.key[0]:q.type==='pgk'?[...a].sort().join()===[...q.key].sort().join():q.opts.every((_,j)=>String(a[j])===String(q.key[j]))}).length;return`Soal ${i+1}: ${Math.round(benar/S.length*100)}% benar`});
  const d=document.createElement('dialog');d.innerHTML=`<h3>${esc(p.nama)} (${S.length} peserta)</h3>${baris.map(b=>`<p>${b}</p>`).join('')}<button>Tutup</button>`;document.body.append(d);d.showModal();d.querySelector('button').onclick=()=>d.remove()};
 let saluran,tunggu;
-function segarkan(){clearTimeout(tunggu);tunggu=setTimeout(()=>{window.daftar?.();const s=document.querySelector('#jn');s?.onchange?.();
+function segarkan(){clearTimeout(tunggu);tunggu=setTimeout(function jalan(){const a=document.activeElement;
+ if(document.hidden||document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(a?.tagName)||a?.isContentEditable){tunggu=setTimeout(jalan,2000);return}
+ window.daftar?.();window.muatPerpus?.();
  if($('peran').textContent.includes('siswa')){window.muatLk?.();const t=document.querySelector('#tk');if(t&&!t.value)window.segar?.()}
- else if($('lg').style.display!=='none')window.bukaLog?.()},150)}
+ else if($('lg').style.display!=='none')window.bukaLog?.()},400)}
 db.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{if(!s){if(saluran)db.removeChannel(saluran);saluran=null;return}if(saluran)return;
  saluran=db.channel('zenova').on('postgres_changes',{event:'UPDATE',schema:'public',table:'sinyal'},segarkan).subscribe()},0));
 })();
