@@ -25,3 +25,7 @@ drop policy if exists event_kelola on public.event;
 create policy event_kelola on public.event for all to authenticated
   using (exists (select 1 from public.profiles w where w.id = auth.uid() and w.peran <> 'siswa'))
   with check (exists (select 1 from public.profiles w where w.id = auth.uid() and w.peran <> 'siswa'));
+
+-- Perbaikan izin tabel event (galat "permission denied")
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.event to authenticated;
