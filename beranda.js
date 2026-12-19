@@ -21,7 +21,7 @@ const tag=document.createElement('p');tag.className='tag';tag.textContent='Learn
 const v=document.createElement('section');v.id='vm2';v.className='c';v.innerHTML='<h2>Visi dan Misi</h2><div id="vmt">Memuat…</div>';$('auth').before(v);
 let sudah=false;
 async function visi(){const{data,error}=await db.from('visi').select('isi').eq('id',1).maybeSingle();$('vmt').textContent=error?'Selamat datang di Zenova Learning Center.':(data?.isi||'Selamat datang di Zenova Learning Center.')}
-setInterval(()=>{const tamu=!$('auth').hidden;document.body.classList.toggle('tamu',tamu);v.style.display=tamu?'':'none';if(tamu&&!sudah){sudah=true;visi()}if(!tamu)sudah=false},400);
+setInterval(()=>{const tamu=!$('auth').hidden;document.body.classList.toggle('tamu',tamu);v.style.display=tamu?'':'none';if(tamu&&!sudah){sudah=true;visi()}if(!tamu)sudah=false},1000);
 window.cekPeramban=()=>{const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(/FBAN|FBAV|Instagram|Line\/|MicroMessenger|WhatsApp|TikTok|musical_ly/i.test(ua))return'Buka Zenova di Chrome atau Safari, bukan di dalam aplikasi lain.';
  if(ios&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)return'Di iPhone atau iPad: ketuk Bagikan, pilih Tambah ke Layar Utama, lalu buka Zenova dari ikon itu agar ujian bisa layar penuh.';return''};

@@ -6,12 +6,12 @@ window.fetch=async(...a)=>{jalan++;Date.now()-waktu<2000&&bar.classList.add('on'
 const css=`
 :root{color-scheme:dark}
 body{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif!important;color:#eef5ff!important;background:#041230!important;min-height:100vh}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 20% 25%,#1f7bffaa,transparent 35%),radial-gradient(circle at 80% 15%,#32d4ff66,transparent 30%),radial-gradient(circle at 60% 80%,#4b4dffaa,transparent 38%),#041230;animation:awan 18s ease-in-out infinite alternate}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 20% 25%,#1f7bffaa,transparent 35%),radial-gradient(circle at 80% 15%,#32d4ff66,transparent 30%),radial-gradient(circle at 60% 80%,#4b4dffaa,transparent 38%),#041230}
 @keyframes awan{to{transform:translate(4%,-3%) scale(1.08)}}
 main{padding:18px 14px 40px!important}
 h1,h2,h3{font-family:inherit!important;color:#fff!important;letter-spacing:.02em}h1{letter-spacing:.2em!important;text-align:center}h2,h3{margin:6px 0 10px}
 #logo{width:112px!important;height:112px!important;border:1px solid #fff6!important;border-radius:30px!important;box-shadow:0 12px 40px #0008}
-.c,.k,.t,#auth,dialog,#fm,details{background:linear-gradient(145deg,#ffffff24,#ffffff0d)!important;border:1px solid #ffffff38!important;border-radius:22px!important;padding:16px!important;margin:12px 0!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 #fff4,0 10px 30px #0005!important}
+.c,.k,.t,#auth,dialog,#fm,details{background:linear-gradient(145deg,#ffffff24,#ffffff0d)!important;border:1px solid #ffffff38!important;border-radius:22px!important;padding:16px!important;margin:12px 0!important;box-shadow:inset 0 1px 0 #fff4,0 10px 30px #0005!important}
 .c,.k,.t,#auth{animation:naik .4s ease-out}@keyframes naik{from{opacity:0;translate:0 14px}}
 dialog{color:#fff;max-width:92%}dialog::backdrop{background:#020a1c99;backdrop-filter:blur(8px)}
 input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;box-sizing:border-box;background:#ffffff17!important;color:#fff!important;border:1px solid #ffffff3d!important;border-radius:14px!important;padding:13px!important;margin:6px 0!important;font:inherit}

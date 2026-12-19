@@ -10,20 +10,20 @@ let tab='Beranda',peran='';
 function atur(){
  const ujian=$('dash').hidden&&$('auth').hidden,masuk=!$('dash').hidden;document.body.classList.toggle('ujian',ujian);
  const g=$('peran').textContent.includes('admin'),p=masuk?(g?'g':'s'):'';
- if(p!==peran){peran=p;tab='Beranda';menu.innerHTML='';if(p)(g?['Beranda','Bank soal','Paket','Log','Kisi-kisi','Blog','Perpustakaan','Latihan soal']:['Beranda','Ujian','Kisi-kisi','Blog','Perpustakaan','Latihan soal']).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pilih(t);menu.append(b)})}
+ if(p!==peran){peran=p;tab='Beranda';menu.innerHTML='';if(p)(g?['Beranda','Bank soal','Paket','Catatan','Kisi-kisi','Blog','Perpustakaan','Latihan soal','Event Mendatang']:['Beranda','Ujian','Kisi-kisi','Blog','Perpustakaan','Latihan soal','Event Mendatang']).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pilih(t);menu.append(b)})}
  menu.style.display=masuk?'':'none';[...menu.children].forEach(b=>b.classList.toggle('on',b.textContent===tab));
  const lihat=(el,y)=>{if(el)el.style.display=y?'':'none'},baca=['Blog','Perpustakaan','Latihan soal'].includes(tab);
- lihat($('bank'),masuk&&g&&tab==='Bank soal');lihat($('pp'),baca);
+ lihat($('bank'),masuk&&g&&tab==='Bank soal');lihat($('pp'),baca);lihat($('ev'),masuk&&tab==='Event Mendatang');
  const k=$('lk').querySelectorAll(':scope>.k');lihat(k[0],tab==='Beranda');lihat(k[1],tab==='Kisi-kisi');lihat(k[2],tab==='Paket');lihat(k[3],tab==='Paket');
  lihat($('ub'),ujian||(masuk&&(tab==='Paket'||tab==='Ujian')));if(g)[...$('ub').children].forEach((c,i)=>lihat(c,i===0));
- lihat(panel,masuk&&g&&tab==='Paket');lihat($('lg'),masuk&&g&&tab==='Log');lihat($('pb'),masuk&&!g&&tab==='Ujian')}
-function pilih(t){tab=t;const s=$('pp').querySelector('#jn');if([...s.options].some(o=>o.value===t)){s.value=t;s.onchange()}if(t==='Ujian')window.segar?.();if(t==='Log')window.bukaLog();if(t==='Paket')setTimeout(daftar);atur();
+ lihat(panel,masuk&&g&&tab==='Paket');lihat($('lg'),masuk&&g&&tab==='Catatan');lihat($('pb'),masuk&&!g&&tab==='Ujian')}
+function pilih(t){tab=t;const s=$('pp').querySelector('#jn');if([...s.options].some(o=>o.value===t)){s.value=t;s.onchange()}if(t==='Ujian')window.segar?.();if(t==='Event Mendatang')window.muatEvent?.();if(t==='Catatan')window.bukaLog();if(t==='Paket')setTimeout(daftar);atur();
  const m=document.querySelector('main');m.classList.remove('muncul');void m.offsetWidth;m.classList.add('muncul')}
-setInterval(atur,300);
+setInterval(atur,800);
 let sibuk=false,hapus='';
 async function daftar(){if(sibuk||panel.style.display==='none'||document.hidden)return;sibuk=true;
- const{data:P}=await db.from('paket').select('id,nama,masuk,buka,satu,bahas').order('nama');const{data:S}=await db.from('sesi').select('paket,nama,nilai,selesai,kunci,warn');sibuk=false;if(!P)return;
- $('dp').innerHTML='<h3>Daftar paket (otomatis diperbarui)</h3>'+P.map(p=>`<div class="c"><b>${esc(p.nama)}</b><p>Masuk: ${p.masuk}<br>Pelanggaran: ${p.buka}</p>${(S||[]).filter(s=>s.paket===p.id).map(s=>`<p>${esc(s.nama)}: ${s.selesai?'nilai '+s.nilai:s.kunci?'TERKUNCI':'mengerjakan'} · peringatan ${s.warn}</p>`).join('')}<button data-o="satu" data-p="${p.id}" data-v="${p.satu}">Satu perangkat: ${p.satu?'AKTIF':'mati'}</button><button data-o="bahas" data-p="${p.id}" data-v="${p.bahas}">Pembahasan: ${p.bahas?'AKTIF':'mati'}</button><button data-a="${p.id}">Analisis soal</button><button data-id="${p.id}">Lihat / edit</button><button data-x="${p.id}">${hapus===p.id?'Tekan lagi: hapus paket dan nilainya':'Hapus paket'}</button></div>`).join('');
+ let R=await db.from('paket').select('id,nama,masuk,buka,satu,bahas,token_terbit').order('nama');if(R.error)R=await db.from('paket').select('id,nama,masuk,buka,satu,bahas').order('nama');const P=R.data;const{data:S}=await db.from('sesi').select('paket,nama,nilai,selesai,kunci,warn');sibuk=false;if(!P)return;
+ $('dp').innerHTML='<h3>Daftar paket (otomatis diperbarui)</h3>'+P.map(p=>`<div class="c"><b>${esc(p.nama)}</b><p>Masuk: ${p.masuk}<br>Pelanggaran: ${p.buka}</p>${(S||[]).filter(s=>s.paket===p.id).map(s=>`<p>${esc(s.nama)}: ${s.selesai?'nilai '+s.nilai:s.kunci?'TERKUNCI':'mengerjakan'} · peringatan ${s.warn}</p>`).join('')}<button data-o="satu" data-p="${p.id}" data-v="${p.satu}">Satu perangkat: ${p.satu?'AKTIF':'mati'}</button><button data-o="bahas" data-p="${p.id}" data-v="${p.bahas}">Pembahasan: ${p.bahas?'AKTIF':'mati'}</button><button data-o="token_terbit" data-p="${p.id}" data-v="${!!p.token_terbit}">Token: ${p.token_terbit?'DIPUBLIKASIKAN':'belum dipublikasikan'}</button><button data-a="${p.id}">Analisis soal</button><button data-id="${p.id}">Lihat / edit</button><button data-x="${p.id}">${hapus===p.id?'Tekan lagi: hapus paket dan nilainya':'Hapus paket'}</button></div>`).join('');
  $('dp').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>edit(b.dataset.id));
  $('dp').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>window.analisis(b.dataset.a));
  $('dp').querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{const{error}=await db.from('paket').update({[b.dataset.o]:b.dataset.v!=='true'}).eq('id',b.dataset.p);if(error)say(error.message);daftar()});
@@ -38,7 +38,7 @@ async function edit(id){
  if(q('#au'))q('#au').onclick=async()=>{const{data}=await db.from('bank_soal').select('isi').eq('mapel',p.mapel).maybeSingle();if(!data?.isi.length){say('Bank soal kosong');return}baru=data.isi;say(baru.length+' soal siap dipakai. Tekan Simpan perubahan.')};
  q('#et').onclick=()=>e.innerHTML='';
  q('#es').onclick=async()=>{const u={nama:q('#en').value,pesan:q('#ep2').value,durasi:+q('#ed3').value||60};if(q('#em').value)u.mulai=new Date(q('#em').value).toISOString();if(q('#er').value)u.rilis=new Date(q('#er').value).toISOString();
-  if(p.link){if(!q('#el').value.startsWith('https://')){say('Link harus https');return}u.link=q('#el').value}
+  if(p.link){if(!q('#el').value.startsWith('https://')){say('Tautan harus berawalan https');return}u.link=q('#el').value}
   else if(!terpakai){u.soal=baru||[...e.querySelectorAll('input[type=checkbox]:checked')].map(c=>p.soal[c.value]);if(!u.soal.length){say('Pilih minimal satu soal');return}}
   const{error}=await db.from('paket').update(u).eq('id',id);say(error?error.message:'Perubahan tersimpan');if(!error){e.innerHTML='';daftar()}};
  e.scrollIntoView()}

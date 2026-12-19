@@ -5,7 +5,7 @@ box.innerHTML=`<h2>Perpustakaan</h2><style>.t{border:1px solid #e2c06a;border-ra
 <button id="plus">＋ Tulis</button>
 <div id="fm" hidden class="t"><input id="jd" placeholder="Judul" maxlength="120"><input id="pn" placeholder="Nama penulis" maxlength="60"><label>Banner<input type="file" id="bn" accept="image/*"></label>
 <div id="tt">${[['bold','<b>B</b>'],['italic','<i>I</i>'],['underline','<u>U</u>'],['hiliteColor','Stabilo','#ffe45c'],['formatBlock','Judul','h3'],['formatBlock','Teks','div'],['justifyLeft','Kiri'],['justifyCenter','Tengah'],['justifyRight','Kanan'],['insertUnorderedList','• List'],['insertOrderedList','1. List'],['fontName','Serif','Georgia']].map(([c,t,v])=>`<button data-c="${c}" data-v="${v||''}">${t}</button>`).join('')}</div>
-<div id="ed2" contenteditable="true"></div><label>Foto di posisi kursor<input type="file" id="ft" accept="image/*"></label><input id="ln" type="url" placeholder="Link Google Docs (opsional)">
+<div id="ed2" contenteditable="true"></div><label>Foto di posisi kursor<input type="file" id="ft" accept="image/*"></label><input id="ln" type="url" placeholder="Tautan Google Docs (opsional)">
 <label><input type="checkbox" id="tj" style="width:auto"> Saya bertanggung jawab atas unggahan ini</label><button id="kr">Kirim</button></div><p id="ip" role="status"></p><div id="ls"></div>`;
 const q=s=>box.querySelector(s),ed=q('#ed2'),info=t=>q('#ip').textContent=t;
 let guru=false,uid=null,cover='',range=null;

@@ -15,8 +15,8 @@ async function muat(){
  ${guru?'<div class="k"><h3>Koreksi dan kelola paket</h3><button id="mk">Tampilkan</button><div id="kr"></div></div>':''}`;
  if(!guru)return;
  const q=s=>box.querySelector(s);
- box.insertAdjacentHTML('beforeend','<div class="k"><h3>Paket dari link</h3><input id="ln" placeholder="Nama paket"><input id="lu" type="url" placeholder="https://docs.google.com/forms/..."><input id="ld" type="number" value="60" min="1" aria-label="Durasi (menit)"><button id="lb">Simpan paket link</button></div>');
- q('#lb').onclick=async()=>{const nama=q('#ln').value.trim(),link=q('#lu').value.trim();if(!nama||!link.startsWith('https://')){say('Isi nama dan link https');return}
+ box.insertAdjacentHTML('beforeend','<div class="k"><h3>Paket dari tautan</h3><input id="ln" placeholder="Nama paket"><input id="lu" type="url" placeholder="https://docs.google.com/forms/..."><input id="ld" type="number" value="60" min="1" aria-label="Durasi (menit)"><button id="lb">Simpan paket tautan</button></div>');
+ q('#lb').onclick=async()=>{const nama=q('#ln').value.trim(),link=q('#lu').value.trim();if(!nama||!link.startsWith('https://')){say('Isi nama dan tautan https');return}
   cek(await db.from('paket').insert({nama,link,durasi:+q('#ld').value||60,soal:[]}));say('Tersimpan. Tekan Muat ulang hasil untuk melihat token.')};
  q('#sv').onclick=async()=>{cek(await db.from('visi').upsert({id:1,isi:q('#vm').value}));say('Visi misi tersimpan')};
  q('#kb').onclick=async()=>{if(!q('#kt').value.trim())return;cek(await db.from('kisi').insert({mapel:q('#km').value,materi:q('#kt').value,indikator:q('#ki').value,soal:q('#ks').value}));muat()};
