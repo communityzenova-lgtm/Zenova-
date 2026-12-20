@@ -7,7 +7,7 @@ window.muatLk=()=>muat();
 async function muat(){
  const v=cek(await db.from('visi').select('isi').eq('id',1).maybeSingle())?.isi||'';
  const k=cek(await db.from('kisi').select('*').order('mapel').order('materi'));
- const M=[...$('mapel').options].map(o=>o.value);const sig=JSON.stringify([v,k,guru]);if(sig===box._sig)return;box._sig=sig;
+ const M=window.KAT||[...$('mapel').options].map(o=>o.value);const sig=JSON.stringify([v,k,guru]);if(sig===box._sig)return;box._sig=sig;
  box.innerHTML=`<style>.k{border:1px solid #e2c06a;border-radius:12px;padding:12px;margin:10px 0;overflow:auto}.k table{border-collapse:collapse;width:100%}.k td,.k th{border:1px solid #e2c06a;padding:6px}.k img{max-width:100%}</style>
  <div class="k"><h3>Visi Misi</h3>${guru?`<textarea id="vm" rows="5">${esc(v)}</textarea><button id="sv">Simpan</button>`:`<p style="white-space:pre-wrap">${esc(v)||'Belum diisi.'}</p>`}</div>
  <div class="k"><h3>Kisi-kisi</h3>${guru?`<select id="km">${M.map(m=>`<option>${m}</option>`).join('')}</select><input id="kt" placeholder="Materi"><input id="ki" placeholder="Indikator"><input id="ks" placeholder="Nomor / bentuk soal"><button id="kb">Tambah</button>`:''}

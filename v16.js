@@ -10,6 +10,9 @@ const css=document.createElement('style');css.textContent=`.c,.k,.t,#auth,#fm,de
 .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.fk{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;text-align:left;min-height:110px}.fk .fi{font-size:2rem}.fk small{opacity:.85}
 #bank.ws:not([hidden]){position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;gap:8px;padding:10px;background:#07172d;overflow:hidden}#bank.ws #ed{flex:1;height:auto!important;min-height:0}
 #wb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#wb button,#wb select{width:auto;flex:1 1 auto}#wb b{flex:2 1 160px}#wm{display:flex;gap:6px;flex:1 1 100%}#wm[hidden]{display:none}
+.fp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 14px}
+#bank.ws.fsx{padding:0}#bank.ws.fsx>:not(#ed){display:none!important}#bank.ws #wb button,#bank.ws #unduh button{min-height:38px;padding:6px 10px;font-size:.85rem;margin:0;flex:1 1 130px}#bank.ws details{margin:0}
+body.ujian{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body.ujian input,body.ujian textarea{-webkit-user-select:text;user-select:text}@media print{body *{display:none!important}}
 #unduh{display:flex;flex-wrap:wrap;gap:6px}#unduh button{flex:1 1 200px}#ev .f{display:grid;gap:4px}`;document.head.append(css);
 
 const u=document.createElement('div');u.id='unduh';u.innerHTML='<button id="ud1">Unduh tanpa jawaban</button><button id="ud2">Unduh dengan jawaban</button>';$('status').after(u);
@@ -52,14 +55,17 @@ setInterval(()=>{const t=!$('auth').hidden;evt.style.display=t?'':'none';if(t&&!
 const bk=$('bank'),fd=document.createElement('div');fd.id='fd';bk.prepend(fd);
 const wb=document.createElement('div');wb.id='wb';wb.innerHTML='<button id="wt">← Tutup folder</button><b id="wn"></b><button id="wr">Ubah nama</button><button id="wp">Pilih beberapa</button><span id="wm" hidden><select id="wf"></select><button id="wk">Pindahkan soal</button></span>';$('status').before(wb);
 let semua=[],pil=new Set(),modePil=false,lp;const D=()=>$('ed').contentDocument,tn=async()=>{if(typeof tunda!=='undefined'&&tunda)await tunda()};
-async function muatFolder(){const{data,error}=await db.from('bank_soal').select('mapel,isi').order('mapel');if(error){fd.innerHTML='<p>'+esc(error.message)+'</p>';return}
- semua=data;if(data.length)$('mapel').innerHTML=data.map(r=>`<option>${esc(r.mapel)}</option>`).join('');
- fd.innerHTML='<h2>Bank soal</h2><div class="fg">'+data.map(r=>{const q=r.isi||[],t=q.reduce((a,x)=>a+(+x.point||0),0);return`<button class="fk" data-f="${esc(r.mapel)}"><span class="fi">📁</span><b>${esc(r.mapel)}</b><small>Total poin: ${t} dari ${q.length} soal${t===100?' ✓':''}</small></button>`}).join('')+'<button class="fk" id="ft"><span class="fi">+</span><b>Tambah folder</b></button></div>';
+const KAT=window.KAT=[...$('mapel').options].map(o=>o.value),JJ=[...new Set(KAT.map(k=>k.split(' · ')[0]))];let kat=localStorage.getItem('zkat');if(!KAT.includes(kat))kat=KAT[0];
+const lab=k=>k===kat?'Folder utama':k.slice(kat.length+3);
+function gambar(){const jn=kat.split(' · ')[0],rows=semua.filter(r=>r.mapel===kat||r.mapel.startsWith(kat+' / '));
+ fd.innerHTML=`<h2>Bank soal</h2><div class="fp"><label>Jenjang<select id="fj">${JJ.map(j=>`<option${j===jn?' selected':''}>${esc(j)}</option>`).join('')}</select></label><label>Mata pelajaran<select id="fm">${KAT.filter(k=>k.startsWith(jn+' · ')).map(k=>`<option value="${esc(k)}"${k===kat?' selected':''}>${esc(k.split(' · ')[1])}</option>`).join('')}</select></label></div><div class="fg">`+rows.map(r=>{const q=r.isi||[],t=q.reduce((a,x)=>a+(+x.point||0),0);return`<button class="fk" data-f="${esc(r.mapel)}"><span class="fi">📁</span><b>${esc(lab(r.mapel))}</b><small>Total poin: ${t} dari ${q.length} soal${t===100?' ✓':''}</small></button>`}).join('')+'<button class="fk" id="ft"><span class="fi">+</span><b>Tambah folder</b></button></div>';
+ $('fj').onchange=e=>{kat=KAT.find(k=>k.startsWith(e.target.value+' · '));localStorage.setItem('zkat',kat);gambar()};$('fm').onchange=e=>{kat=e.target.value;localStorage.setItem('zkat',kat);gambar()};
  fd.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>bukaFolder(b.dataset.f));$('ft').onclick=tambahFolder}
-async function tambahFolder(){const n=(prompt('Nama folder soal:')||'').trim();if(!n)return;if(semua.some(r=>r.mapel===n)){say('Nama folder sudah ada.');return}const{error}=await db.from('bank_soal').insert({mapel:n,isi:[]});if(error){say(error.message);return}await muatFolder();bukaFolder(n)}
-async function bukaFolder(n){const s=$('mapel');if(![...s.options].some(o=>o.value===n))s.add(new Option(n));s.value=n;bk.classList.add('ws');$('wn').textContent=n;mode(false);await s.onchange()}
+async function muatFolder(){const{data,error}=await db.from('bank_soal').select('mapel,isi').order('mapel');if(error){fd.innerHTML='<p>'+esc(error.message)+'</p>';return}semua=data;if(data.length)$('mapel').innerHTML=data.map(r=>`<option>${esc(r.mapel)}</option>`).join('');gambar()}
+async function tambahFolder(){const n=(prompt('Nama folder soal (contoh: Try Out 1):')||'').trim();if(!n)return;const k=kat+' / '+n;if(semua.some(r=>r.mapel===k)){say('Nama folder sudah ada.');return}const{error}=await db.from('bank_soal').insert({mapel:k,isi:[]});if(error){say(error.message);return}await muatFolder();bukaFolder(k)}
+async function bukaFolder(k){const s=$('mapel');if(![...s.options].some(o=>o.value===k))s.add(new Option(k));s.value=k;bk.classList.add('ws');$('wn').textContent=kat+' › '+lab(k);mode(false);await s.onchange()}
 $('wt').onclick=async()=>{await tn();bk.classList.remove('ws');mode(false);try{D().getElementById('tools').classList.remove('on')}catch(e){}$('ed').srcdoc='';await muatFolder()};
-$('wr').onclick=async()=>{const lama=$('mapel').value,n=(prompt('Nama baru folder:',lama)||'').trim();if(!n||n===lama)return;if(semua.some(r=>r.mapel===n)){say('Nama folder sudah ada.');return}await tn();const{error}=await db.from('bank_soal').update({mapel:n}).eq('mapel',lama);if(error){say(error.message);return}await muatFolder();$('wn').textContent=n;$('mapel').value=n;await $('mapel').onchange()};
+$('wr').onclick=async()=>{const lama=$('mapel').value,pre=lama.split(' / ')[0],n=(prompt('Nama baru folder:',lab(lama))||'').trim();if(!n)return;const baru=pre+' / '+n;if(baru===lama)return;if(semua.some(r=>r.mapel===baru)){say('Nama folder sudah ada.');return}await tn();const{error}=await db.from('bank_soal').update({mapel:baru}).eq('mapel',lama);if(error){say(error.message);return}await muatFolder();$('wn').textContent=kat+' › '+lab(baru);$('mapel').value=baru;await $('mapel').onchange()};
 function suntik(){if(!modePil)return;try{D().querySelectorAll('.q').forEach((c,i)=>{if(c.querySelector('.pil'))return;const x=D().createElement('input');x.type='checkbox';x.className='pil';x.checked=pil.has(i);x.style.cssText='width:26px;height:26px;margin:4px';x.onchange=()=>{x.checked?pil.add(i):pil.delete(i)};c.prepend(x)})}catch(e){}}
 function mode(on){modePil=on;if(!on)pil.clear();$('wp').textContent=on?'Batal pilih':'Pilih beberapa';$('wm').hidden=!on;if(on)$('wf').innerHTML=semua.filter(r=>r.mapel!==$('mapel').value).map(r=>`<option>${esc(r.mapel)}</option>`).join('');try{if(!on)D().querySelectorAll('.pil').forEach(x=>x.remove())}catch(e){}suntik()}
 $('wp').onclick=()=>mode(!modePil);
@@ -72,4 +78,11 @@ $('wk').onclick=async()=>{const t=$('wf').value,ix=[...pil].sort((a,b)=>a-b);if(
  const{error}=await db.from('bank_soal').upsert({mapel:t,isi:[...(tg?.isi||[]),...ambil]});if(error){say(error.message);return}
  ix.reverse().forEach(i=>d.splice(i,1));w.eval('save();draw()');mode(false);say(ambil.length+' soal dipindahkan ke folder '+t);const r=await db.from('bank_soal').select('mapel,isi');if(r.data)semua=r.data};
 let ok=0;setInterval(()=>{if($('dash').hidden){ok=0;return}const vis=bk.getClientRects().length>0;if(!ok){ok=1;muatFolder()}else if(vis&&!bk.classList.contains('ws')&&!bk._v){bk._v=1;muatFolder()}if(!vis)bk._v=0},1500);
+
+const uj=()=>document.body.classList.contains('ujian')&&typeof ex!=='undefined'&&ex;
+const blok=e=>{if(uj()&&!e.target.closest?.('input,textarea,[contenteditable]'))e.preventDefault()};
+['contextmenu','copy','cut','dragstart','selectstart'].forEach(t=>document.addEventListener(t,blok,true));
+document.addEventListener('keydown',e=>{if(!uj())return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;if(k==='f12'||k==='printscreen'||(c&&['u','s','p','c','i','j'].includes(k))||(c&&e.shiftKey)){e.preventDefault();if(k==='printscreen')navigator.clipboard?.writeText('').catch(()=>{});if(k==='f12'||(c&&(e.shiftKey||k==='u')))langgar('Mencoba membuka alat pengembang')}},true);
+addEventListener('beforeprint',()=>{if(uj())langgar('Mencoba mencetak soal')});
+setInterval(()=>{if(uj()&&!matchMedia('(max-width:1000px)').matches&&Math.max(outerWidth-innerWidth,outerHeight-innerHeight)>220)langgar('Alat pengembang terbuka')},3000);
 })();

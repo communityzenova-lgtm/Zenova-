@@ -48,6 +48,6 @@ $('ed').addEventListener('load',()=>{const d=$('ed').contentDocument,list=d?.get
  const lipat=()=>{const pratinjau=d.getElementById('view').textContent.startsWith('Kembali'),c=[...list.children];if(c.length>jumlah)buka=c.length-1;jumlah=c.length;
   c.forEach((s,i)=>{if(pratinjau)return;let r=s.querySelector('.ring');if(!r){r=d.createElement('button');r.className='ring';r.onclick=()=>{buka=buka===i?-1:i;lipat()};s.prepend(r)}
    const teks=s.querySelector('[contenteditable]')?.textContent.slice(0,40)||'(belum ada teks)';r.textContent=(buka===i?'▲ Tutup soal ':'✓ Soal ')+(i+1)+': '+teks;s.classList.toggle('tutup',buka!==i)})};
- new MutationObserver(lipat).observe(list,{childList:true});lipat()});
+ new MutationObserver(lipat).observe(list,{childList:true});jumlah=list.children.length;buka=-1;lipat()});
 if($('ed').srcdoc)$('ed').srcdoc+=' ';
 })();
