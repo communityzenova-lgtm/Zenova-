@@ -11,11 +11,11 @@ const css=document.createElement('style');css.textContent=`.c,.k,.t,#auth,#fm,de
 #bank.ws:not([hidden]){position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;gap:8px;padding:10px;background:#07172d;overflow:hidden}#bank.ws #ed{flex:1;height:auto!important;min-height:0}
 #wb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#wb button,#wb select{width:auto;flex:1 1 auto}#wb b{flex:2 1 160px}#zp{display:flex;gap:6px;flex:1 1 100%}#zp[hidden]{display:none}
 .fp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 14px}
-#bank.ws.fsx{padding:0}#bank.ws.fsx>:not(#ed){display:none!important}#bank.ws #wb button,#bank.ws #unduh button{min-height:38px;padding:6px 10px;font-size:.85rem;margin:0;flex:1 1 130px}#bank.ws details{margin:0}
+#bank.ws.fsx{padding:0}#bank.ws.fsx>:not(#ed){display:none!important}#bank.ws{gap:6px!important}#bank.ws #status{margin:0!important;min-height:0!important;padding:0!important}#bank.ws #status:empty{display:none!important}#bank.ws #wb,#bank.ws #unduh{gap:6px;margin:0!important}#bank.ws #wb button,#bank.ws #unduh button{min-height:34px!important;padding:5px 10px!important;font-size:.8rem!important;border-radius:14px!important;margin:0!important;flex:1 1 120px;width:auto!important}#bank.ws #wb b{font-size:.95rem}#bank.ws #ed{min-height:55vh}#bank.ws details{margin:0}
 body.ujian{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body.ujian input,body.ujian textarea{-webkit-user-select:text;user-select:text}@media print{body *{display:none!important}}
 #unduh{display:flex;flex-wrap:wrap;gap:6px}#unduh button{flex:1 1 200px}#ev .f{display:grid;gap:4px}`;document.head.append(css);
 
-const u=document.createElement('div');u.id='unduh';u.innerHTML='<button id="ud1">Unduh tanpa jawaban</button><button id="ud2">Unduh dengan jawaban</button>';$('status').after(u);
+const u=document.createElement('div');u.id='unduh';u.innerHTML='<button id="ud1">PDF tanpa jawaban</button><button id="ud2">PDF dengan jawaban</button>';$('status').after(u);
 const tbl='<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%">';
 function butir(q,i){let h=`<p><b>${i+1}.</b> ${bs(q.text)}</p>`,k='dinilai oleh guru';
  if(q.type==='pg'||q.type==='pgk'){h+=q.opts.map((o,j)=>`<p>${L[j]}. ${bs(o)}</p>`).join('');k=q.key.map(j=>L[j]).join(', ')}
@@ -23,16 +23,16 @@ function butir(q,i){let h=`<p><b>${i+1}.</b> ${bs(q.text)}</p>`,k='dinilai oleh 
  else if(q.type==='pasang'){const o=q.right.map((_,j)=>j).sort(()=>Math.random()-.5);h+=`${tbl}<tr><th>Pernyataan</th><th>Pasangan</th></tr>${q.opts.map((a,j)=>`<tr><td>${j+1}. ${bs(a)}</td><td>${o[j]!==undefined?L[j]+'. '+bs(q.right[o[j]]):''}</td></tr>`).join('')}</table>`;k=q.opts.map((a,j)=>(j+1)+' - '+L[o.indexOf(j)]).join('; ')}
  else h+='<p>Jawaban: ........................................</p>';
  return[h,`<p>${i+1}. ${k||'-'}</p>`]}
-async function mht(html){const parts=[];
- for(const s of new Set([...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map(m=>m[1]))){try{const b=await(await fetch(s)).blob(),d=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(b)});parts.push(`--B\r\nContent-Type: ${b.type||'image/jpeg'}\r\nContent-Transfer-Encoding: base64\r\nContent-Location: ${s}\r\n\r\n${d.replace(/.{76}/g,'$&\r\n')}\r\n`)}catch(e){}}
- return`MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="B"; type="text/html"\r\n\r\n--B\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: 8bit\r\nContent-Location: file:///soal.html\r\n\r\n${html}\r\n${parts.join('')}--B--`}
-async function unduh(kunci){
- if(typeof tunda!=='undefined'&&tunda)await tunda();
+async function unduh(kunci,btn){const tx=btn.textContent;btn.disabled=true;btn.textContent='Menyiapkan…';try{await tn();
  const m=$('mapel').value,{data,error}=await db.from('bank_soal').select('isi').eq('mapel',m).maybeSingle();
- if(error||!data?.isi?.length){say(error?error.message:'Bank soal masih kosong.');return}
- const b=data.isi.map(butir),d=`<html><head><meta charset="utf-8"><title>Bank Soal ${esc(m)}</title><style>img{max-width:450px;height:auto}</style></head><body style="font-family:Arial;font-size:12pt"><h2>Bank Soal ${esc(m)}</h2>${b.map(x=>x[0]).join('')}${kunci?`<br style="page-break-before:always"><h2>Kunci Jawaban</h2>${b.map(x=>x[1]).join('')}`:''}</body></html>`,
- a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await mht(d)],{type:'application/msword'}));a.download=`Bank Soal ${m.replace(/[\/\\:]/g,'-')} (${kunci?'dengan':'tanpa'} jawaban).doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-$('ud1').onclick=()=>unduh(false);$('ud2').onclick=()=>unduh(true);
+ if(error||!data?.isi?.length){say(error?error.message:'Folder ini masih kosong.');return}
+ const ttl=`Bank Soal ${m} (${kunci?'dengan':'tanpa'} jawaban)`,b=data.isi.map(butir),
+ d=`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(ttl)}</title><style>@page{size:A4;margin:16mm}body{font:12pt/1.5 "Times New Roman",serif;color:#000}h2{font-size:15pt;margin:0 0 8mm}.s{break-inside:avoid-page;margin-bottom:6mm}img{max-width:100%;max-height:95mm;height:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px 6px}</style></head><body><h2>${esc(ttl)}</h2>${b.map(x=>`<div class="s">${x[0]}</div>`).join('')}${kunci?`<div style="break-before:page"><h2>Kunci Jawaban</h2>${b.map(x=>x[1]).join('')}</div>`:''}</body></html>`,
+ f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.append(f);
+ await new Promise(ok=>{f.onload=ok;f.srcdoc=d});const w=f.contentWindow;
+ await Promise.all([...f.contentDocument.images].map(i=>i.complete?0:new Promise(ok=>{i.onload=i.onerror=ok})));
+ say('Pilih "Simpan sebagai PDF" pada layar cetak.');w.focus();w.print();setTimeout(()=>f.remove(),120000)}finally{btn.disabled=false;btn.textContent=tx}}
+$('ud1').onclick=()=>unduh(false,$('ud1'));$('ud2').onclick=()=>unduh(true,$('ud2'));
 
 const ev=document.createElement('section');ev.id='ev';ev.style.display='none';document.querySelector('main').append(ev);
 let sibuk=false;
@@ -64,7 +64,9 @@ function gambar(){tg=Date.now();const jn=kat.split(' · ')[0],rows=semua.filter(
  fd.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{if(Date.now()-tg>700)bukaFolder(b.dataset.f)});$('zt').onclick=()=>{if(Date.now()-tg>700)tambahFolder()}}
 async function muatFolder(){const my=++mfNo,{data,error}=await db.from('bank_soal').select('mapel,isi').order('mapel');if(my!==mfNo)return;if(error){fd.innerHTML='<p>'+esc(error.message)+'</p>';return}semua=data;if(data.length)$('mapel').innerHTML=data.map(r=>`<option>${esc(r.mapel)}</option>`).join('');gambar()}
 async function tambahFolder(){const n=(prompt('Nama folder soal (contoh: Try Out 1):')||'').trim();if(!n)return;const k=kat+' / '+n;if(semua.some(r=>r.mapel===k)){say('Nama folder sudah ada.');return}const{error}=await db.from('bank_soal').insert({mapel:k,isi:[]});if(error){say(error.message);return}await muatFolder();bukaFolder(k)}
-async function bukaFolder(k){const s=$('mapel');if(![...s.options].some(o=>o.value===k))s.add(new Option(k));s.value=k;bk.classList.add('ws');$('wn').textContent=kat+' › '+lab(k);mode(false);await s.onchange()}
+async function bukaFolder(k){const s=$('mapel'),ed=$('ed');ed.style.visibility='hidden';setTimeout(()=>{ed.style.visibility=''},1200);if(![...s.options].some(o=>o.value===k))s.add(new Option(k));s.value=k;bk.classList.add('ws');$('wn').textContent=kat+' › '+lab(k);mode(false);await s.onchange()}
+$('ed').addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{$('ed').style.visibility=''})));
+async function muatNama(){const{data}=await db.from('bank_soal').select('mapel').order('mapel');if(data?.length&&!bk._v)$('mapel').innerHTML=data.map(r=>`<option>${esc(r.mapel)}</option>`).join('')}
 $('wt').onclick=async()=>{await tn();bk.classList.remove('ws');mode(false);try{D().getElementById('tools').classList.remove('on')}catch(e){}$('ed').srcdoc='';await muatFolder()};
 $('wr').onclick=async()=>{const lama=$('mapel').value,pre=lama.split(' / ')[0],n=(prompt('Nama baru folder:',lab(lama))||'').trim();if(!n)return;const baru=pre+' / '+n;if(baru===lama)return;if(semua.some(r=>r.mapel===baru)){say('Nama folder sudah ada.');return}await tn();const{error}=await db.from('bank_soal').update({mapel:baru}).eq('mapel',lama);if(error){say(error.message);return}await muatFolder();$('wn').textContent=kat+' › '+lab(baru);$('mapel').value=baru;await $('mapel').onchange()};
 function suntik(){if(!modePil)return;try{D().querySelectorAll('.q').forEach((c,i)=>{if(c.querySelector('.pil'))return;const x=D().createElement('input');x.type='checkbox';x.className='pil';x.checked=pil.has(i);x.style.cssText='width:26px;height:26px;margin:4px';x.onchange=()=>{x.checked?pil.add(i):pil.delete(i)};c.prepend(x)})}catch(e){}}
@@ -78,12 +80,13 @@ $('zk').onclick=async()=>{const t=$('wf').value,ix=[...pil].sort((a,b)=>a-b);if(
  const{data:tg,error:e1}=await db.from('bank_soal').select('isi').eq('mapel',t).maybeSingle();if(e1){say(e1.message);return}
  const{error}=await db.from('bank_soal').upsert({mapel:t,isi:[...(tg?.isi||[]),...ambil]});if(error){say(error.message);return}
  ix.reverse().forEach(i=>d.splice(i,1));w.eval('save();draw()');mode(false);say(ambil.length+' soal dipindahkan ke folder '+t);const r=await db.from('bank_soal').select('mapel,isi');if(r.data)semua=r.data};
-let ok=0;setInterval(()=>{if($('dash').hidden){ok=0;return}const vis=bk.getClientRects().length>0;if(!ok){ok=1;muatFolder()}else if(vis&&!bk.classList.contains('ws')&&!bk._v){bk._v=1;muatFolder()}if(!vis)bk._v=0},1500);
+let ok=0;setInterval(()=>{if($('dash').hidden){ok=0;return}const vis=bk.getClientRects().length>0;if(!ok){ok=1;muatNama()}if(vis&&!bk.classList.contains('ws')&&!bk._v){bk._v=1;muatFolder()}if(!vis)bk._v=0},1500);
 
 const uj=()=>document.body.classList.contains('ujian')&&typeof ex!=='undefined'&&ex;
 const blok=e=>{if(uj()&&!e.target.closest?.('input,textarea,[contenteditable]'))e.preventDefault()};
 ['contextmenu','copy','cut','dragstart','selectstart'].forEach(t=>document.addEventListener(t,blok,true));
 document.addEventListener('keydown',e=>{if(!uj())return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;if(k==='f12'||k==='printscreen'||(c&&['u','s','p','c','i','j'].includes(k))||(c&&e.shiftKey)){e.preventDefault();if(k==='printscreen')navigator.clipboard?.writeText('').catch(()=>{});if(k==='f12'||(c&&(e.shiftKey||k==='u')))langgar('Mencoba membuka alat pengembang')}},true);
+const tabId=Math.random().toString(36).slice(2);setInterval(()=>{if(uj())try{localStorage.setItem('zuj',tabId+':'+Date.now())}catch(e){}},2000);addEventListener('storage',e=>{if(e.key==='zuj'&&uj()&&e.newValue&&!e.newValue.startsWith(tabId))langgar('Membuka ujian di tab lain')});
 addEventListener('beforeprint',()=>{if(uj())langgar('Mencoba mencetak soal')});
 setInterval(()=>{if(uj()&&!matchMedia('(max-width:1000px)').matches&&Math.max(outerWidth-innerWidth,outerHeight-innerHeight)>220)langgar('Alat pengembang terbuka')},3000);
 })();
