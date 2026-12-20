@@ -6,6 +6,10 @@ const css=document.createElement('style');css.textContent=`.c,.k,.t,#auth,#fm,de
 #ep>.c{position:fixed;inset:0;z-index:60;margin:0!important;border-radius:0!important;overflow:auto;-webkit-overflow-scrolling:touch;background:#07172d!important;padding:16px 16px 96px!important}#ep>.c #es,#ep>.c #et{position:sticky;bottom:8px;z-index:2}
 .gr{display:grid;gap:8px;margin:10px 0}.gb{display:grid;grid-template-columns:minmax(70px,30%) 1fr 2.4em;gap:8px;align-items:center}.gb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9em}.gb i{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--c) var(--w),#ffffff22 var(--w))}
 .dn{width:104px;height:104px;border-radius:50%;margin:6px auto;display:grid;place-items:center;background:conic-gradient(#4fb4ff calc(var(--p)*1%),#ffffff22 0)}.dn::after{content:attr(data-n);width:74px;height:74px;border-radius:50%;background:#0b2250;display:grid;place-content:center;font-weight:700;font-size:1.3rem}
+#mapel{display:none!important}#bank:not(.ws)>:not(#fd){display:none!important}#bank.ws>#fd{display:none}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.fk{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;text-align:left;min-height:110px}.fk .fi{font-size:2rem}.fk small{opacity:.85}
+#bank.ws:not([hidden]){position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;gap:8px;padding:10px;background:#07172d;overflow:hidden}#bank.ws #ed{flex:1;height:auto!important;min-height:0}
+#wb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#wb button,#wb select{width:auto;flex:1 1 auto}#wb b{flex:2 1 160px}#wm{display:flex;gap:6px;flex:1 1 100%}#wm[hidden]{display:none}
 #unduh{display:flex;flex-wrap:wrap;gap:6px}#unduh button{flex:1 1 200px}#ev .f{display:grid;gap:4px}`;document.head.append(css);
 
 const u=document.createElement('div');u.id='unduh';u.innerHTML='<button id="ud1">Unduh tanpa jawaban</button><button id="ud2">Unduh dengan jawaban</button>';$('status').after(u);
@@ -44,4 +48,28 @@ const evt=document.createElement('section');evt.id='evt';evt.className='c';evt.s
 async function tamu(){const{data,error}=await db.from('event').select('*').gte('mulai',new Date(Date.now()-864e5).toISOString()).order('mulai').limit(5);
  evt.innerHTML='<h2>Event Mendatang</h2>'+(error||!data.length?'<p>Belum ada event yang akan datang.</p>':data.map(e=>{const t=+new Date(e.mulai);return`<p><b>${esc(e.nama)}</b><br>${new Date(e.mulai).toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'})}${e.lokasi?'<br>'+esc(e.lokasi):''}<br>${t>Date.now()?`Dimulai dalam <b data-hitung="${t}" data-habis="Sedang berlangsung"></b>`:'Sedang berlangsung'}</p>`}).join(''))}
 setInterval(()=>{const t=!$('auth').hidden;evt.style.display=t?'':'none';if(t&&!tgl){tgl=1;tamu()}if(!t)tgl=0},1000);
+
+const bk=$('bank'),fd=document.createElement('div');fd.id='fd';bk.prepend(fd);
+const wb=document.createElement('div');wb.id='wb';wb.innerHTML='<button id="wt">← Tutup folder</button><b id="wn"></b><button id="wr">Ubah nama</button><button id="wp">Pilih beberapa</button><span id="wm" hidden><select id="wf"></select><button id="wk">Pindahkan soal</button></span>';$('status').before(wb);
+let semua=[],pil=new Set(),modePil=false,lp;const D=()=>$('ed').contentDocument,tn=async()=>{if(typeof tunda!=='undefined'&&tunda)await tunda()};
+async function muatFolder(){const{data,error}=await db.from('bank_soal').select('mapel,isi').order('mapel');if(error){fd.innerHTML='<p>'+esc(error.message)+'</p>';return}
+ semua=data;if(data.length)$('mapel').innerHTML=data.map(r=>`<option>${esc(r.mapel)}</option>`).join('');
+ fd.innerHTML='<h2>Bank soal</h2><div class="fg">'+data.map(r=>{const q=r.isi||[],t=q.reduce((a,x)=>a+(+x.point||0),0);return`<button class="fk" data-f="${esc(r.mapel)}"><span class="fi">📁</span><b>${esc(r.mapel)}</b><small>Total poin: ${t} dari ${q.length} soal${t===100?' ✓':''}</small></button>`}).join('')+'<button class="fk" id="ft"><span class="fi">+</span><b>Tambah folder</b></button></div>';
+ fd.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>bukaFolder(b.dataset.f));$('ft').onclick=tambahFolder}
+async function tambahFolder(){const n=(prompt('Nama folder soal:')||'').trim();if(!n)return;if(semua.some(r=>r.mapel===n)){say('Nama folder sudah ada.');return}const{error}=await db.from('bank_soal').insert({mapel:n,isi:[]});if(error){say(error.message);return}await muatFolder();bukaFolder(n)}
+async function bukaFolder(n){const s=$('mapel');if(![...s.options].some(o=>o.value===n))s.add(new Option(n));s.value=n;bk.classList.add('ws');$('wn').textContent=n;mode(false);await s.onchange()}
+$('wt').onclick=async()=>{await tn();bk.classList.remove('ws');mode(false);try{D().getElementById('tools').classList.remove('on')}catch(e){}$('ed').srcdoc='';await muatFolder()};
+$('wr').onclick=async()=>{const lama=$('mapel').value,n=(prompt('Nama baru folder:',lama)||'').trim();if(!n||n===lama)return;if(semua.some(r=>r.mapel===n)){say('Nama folder sudah ada.');return}await tn();const{error}=await db.from('bank_soal').update({mapel:n}).eq('mapel',lama);if(error){say(error.message);return}await muatFolder();$('wn').textContent=n;$('mapel').value=n;await $('mapel').onchange()};
+function suntik(){if(!modePil)return;try{D().querySelectorAll('.q').forEach((c,i)=>{if(c.querySelector('.pil'))return;const x=D().createElement('input');x.type='checkbox';x.className='pil';x.checked=pil.has(i);x.style.cssText='width:26px;height:26px;margin:4px';x.onchange=()=>{x.checked?pil.add(i):pil.delete(i)};c.prepend(x)})}catch(e){}}
+function mode(on){modePil=on;if(!on)pil.clear();$('wp').textContent=on?'Batal pilih':'Pilih beberapa';$('wm').hidden=!on;if(on)$('wf').innerHTML=semua.filter(r=>r.mapel!==$('mapel').value).map(r=>`<option>${esc(r.mapel)}</option>`).join('');try{if(!on)D().querySelectorAll('.pil').forEach(x=>x.remove())}catch(e){}suntik()}
+$('wp').onclick=()=>mode(!modePil);
+$('ed').addEventListener('load',()=>{pil.clear();try{const d=D(),st=d.createElement('style');st.textContent='.q.tutup>.pil{display:block!important}';d.head.append(st);new MutationObserver(suntik).observe(d.getElementById('list'),{childList:true});
+ d.addEventListener('pointerdown',e=>{const c=e.target.closest('.q');if(!c||modePil)return;clearTimeout(lp);lp=setTimeout(()=>{const i=[...d.querySelectorAll('.q')].indexOf(c);mode(true);pil.add(i);const x=d.querySelectorAll('.pil')[i];if(x)x.checked=true},650)});
+ ['pointerup','pointermove','pointercancel'].forEach(t=>d.addEventListener(t,()=>clearTimeout(lp)))}catch(e){}});
+$('wk').onclick=async()=>{const t=$('wf').value,ix=[...pil].sort((a,b)=>a-b);if(!t||!ix.length){say('Pilih soal dan folder tujuan.');return}
+ const w=$('ed').contentWindow,d=w.eval('data'),ambil=JSON.parse(JSON.stringify(ix.map(i=>d[i])));await tn();
+ const{data:tg,error:e1}=await db.from('bank_soal').select('isi').eq('mapel',t).maybeSingle();if(e1){say(e1.message);return}
+ const{error}=await db.from('bank_soal').upsert({mapel:t,isi:[...(tg?.isi||[]),...ambil]});if(error){say(error.message);return}
+ ix.reverse().forEach(i=>d.splice(i,1));w.eval('save();draw()');mode(false);say(ambil.length+' soal dipindahkan ke folder '+t);const r=await db.from('bank_soal').select('mapel,isi');if(r.data)semua=r.data};
+let ok=0;setInterval(()=>{if($('dash').hidden){ok=0;return}const vis=bk.getClientRects().length>0;if(!ok){ok=1;muatFolder()}else if(vis&&!bk.classList.contains('ws')&&!bk._v){bk._v=1;muatFolder()}if(!vis)bk._v=0},1500);
 })();
