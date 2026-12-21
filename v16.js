@@ -18,12 +18,12 @@ body.ujian{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #sh{position:fixed;inset:0;z-index:70;overflow:auto;-webkit-overflow-scrolling:touch;background:#07172d;padding:12px}.shi{max-width:640px;margin:0 auto;display:grid;gap:12px;padding-bottom:24px}.kb{width:auto!important;justify-self:start}.gt{display:flex;flex-wrap:wrap;gap:6px 18px;opacity:.9}
 .pie{width:min(190px,52vw);aspect-ratio:1;border-radius:50%;margin:6px auto;background:conic-gradient(#3ddc97 calc(var(--n)*1%),#ff6b6b 0)}.lg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .bx{text-align:center;border:1px solid #3ddc9755!important}.st{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center}.st b{display:block;font-size:1.7rem}.cd{text-align:center}.big{font-size:2.2rem;font-weight:800}@media(prefers-reduced-motion:reduce){.mk{animation:none}}
-#pb{display:none!important}
+.mk.sm{width:84px}#zhero{text-align:center;display:grid;justify-items:center;gap:4px;margin:6px 0}#zhero h1{margin:0;font-size:1.7rem}#zhero p{margin:0 0 6px;opacity:.85;max-width:34ch}#zhero .mk{width:min(150px,40vw)}#pb{display:none!important}
 html{-webkit-text-size-adjust:100%}body{line-height:1.55;-webkit-tap-highlight-color:transparent}button,input,select,textarea{touch-action:manipulation}input,select,textarea{font-size:16px}
 button{transition:transform .12s,filter .12s}button:active{transform:scale(.975)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
 *{scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#ffffff40;border-radius:8px}
-#lb{position:fixed;top:0;left:0;height:3px;width:100%;z-index:2147483600;background:linear-gradient(90deg,transparent,#ffd54a,#ff7a00,transparent);transform:translateX(-100%);opacity:0;pointer-events:none}#lb.on{opacity:1;animation:lbr 1.1s linear infinite}@keyframes lbr{to{transform:translateX(100%)}}
-@media(prefers-reduced-motion:reduce){#lb.on,#sp img,#sp i::after{animation:none}button{transition:none}}
+#zlb{position:fixed;top:0;left:0;height:3px;width:100%;z-index:2147483600;background:linear-gradient(90deg,transparent,#ffd54a,#ff7a00,transparent);transform:translateX(-100%);opacity:0;pointer-events:none}#zlb.on{opacity:1;animation:lbr 1.1s linear infinite}@keyframes lbr{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){#zlb.on,#zsp img,#zsp i::after{animation:none}button{transition:none}}
 #unduh{display:flex;flex-wrap:wrap;gap:6px}#unduh button{flex:1 1 200px}#ev .f{display:grid;gap:4px}`;document.head.append(css);
 
 const u=document.createElement('div');u.id='unduh';u.innerHTML='<button id="ud1">PDF tanpa jawaban</button><button id="ud2">PDF dengan jawaban</button>';$('status').after(u);
@@ -50,7 +50,7 @@ let sibuk=false;
 async function muatEvent(){if(sibuk)return;sibuk=true;
  const{data,error}=await db.from('event').select('*').gte('mulai',new Date(Date.now()-864e5).toISOString()).order('mulai');sibuk=false;
  const g=$('peran').textContent.includes('admin');
- const isi=error?`<p>Event belum dapat dimuat: ${esc(error.message)}</p>`:data.length?data.map(e=>{const t=+new Date(e.mulai);return`<article class="c"><h3>${esc(e.nama)}</h3><p>${new Date(e.mulai).toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'})}${e.lokasi?'<br>'+esc(e.lokasi):''}</p>${e.deskripsi?`<p style="white-space:pre-wrap">${esc(e.deskripsi)}</p>`:''}<p>${t>Date.now()?`Dimulai dalam <b data-hitung="${t}" data-habis="Sedang berlangsung"></b>`:'Sedang berlangsung'}</p>${g?`<button data-h="${e.id}">Hapus</button>`:''}</article>`}).join(''):'<p>Belum ada event yang akan datang.</p>';
+ const isi=error?`<p>Event belum dapat dimuat: ${esc(error.message)}</p>`:data.length?data.map(e=>{const t=+new Date(e.mulai);return`<article class="c"><h3>${esc(e.nama)}</h3><p>${new Date(e.mulai).toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'})}${e.lokasi?'<br>'+esc(e.lokasi):''}</p>${e.deskripsi?`<p style="white-space:pre-wrap">${esc(e.deskripsi)}</p>`:''}<p>${t>Date.now()?`Dimulai dalam <b data-hitung="${t}" data-habis="Sedang berlangsung"></b>`:'Sedang berlangsung'}</p>${g?`<button data-h="${e.id}">Hapus</button>`:''}</article>`}).join(''):'<div class="hs"><img class="mk sm" src="maskot.png" alt="Maskot Zenova"><p>Belum ada event yang akan datang.</p></div>';
  const f=g?'<div class="c f"><h3>Tambah event</h3><input id="en1" placeholder="Nama event" maxlength="120"><label>Waktu mulai<input type="datetime-local" id="en2"></label><input id="en3" placeholder="Tempat atau tautan (opsional)" maxlength="200"><textarea id="en4" rows="3" placeholder="Deskripsi singkat"></textarea><button id="en5">Terbitkan event</button></div>':'';
  ev.innerHTML=`<h2>Event Mendatang</h2>${isi}${f}`;
  if(!g)return;
@@ -60,8 +60,8 @@ async function muatEvent(){if(sibuk)return;sibuk=true;
 window.muatEvent=muatEvent;
 const evt=document.createElement('section');evt.id='evt';evt.className='c';evt.style.display='none';$('auth').before(evt);let tgl=0;
 async function tamu(){const{data,error}=await db.from('event').select('*').gte('mulai',new Date(Date.now()-864e5).toISOString()).order('mulai').limit(5);
- evt.innerHTML='<h2>Event Mendatang</h2>'+(error||!data.length?'<p>Belum ada event yang akan datang.</p>':data.map(e=>{const t=+new Date(e.mulai);return`<p><b>${esc(e.nama)}</b><br>${new Date(e.mulai).toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'})}${e.lokasi?'<br>'+esc(e.lokasi):''}<br>${t>Date.now()?`Dimulai dalam <b data-hitung="${t}" data-habis="Sedang berlangsung"></b>`:'Sedang berlangsung'}</p>`}).join(''))}
-setInterval(()=>{const t=!$('auth').hidden;evt.style.display=t?'':'none';if(t&&!tgl){tgl=1;tamu()}if(!t)tgl=0},1000);
+ evt.innerHTML='<h2>Event Mendatang</h2>'+(error||!data.length?'<div class="hs"><img class="mk sm" src="maskot.png" alt="Maskot Zenova"><p>Belum ada event yang akan datang.</p></div>':data.map(e=>{const t=+new Date(e.mulai);return`<p><b>${esc(e.nama)}</b><br>${new Date(e.mulai).toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'})}${e.lokasi?'<br>'+esc(e.lokasi):''}<br>${t>Date.now()?`Dimulai dalam <b data-hitung="${t}" data-habis="Sedang berlangsung"></b>`:'Sedang berlangsung'}</p>`}).join(''))}
+setInterval(()=>{const t=!$('auth').hidden;evt.style.display=t?'':'none';zh.style.display=t?'':'none';if(t&&!tgl){tgl=1;tamu()}if(!t)tgl=0},1000);
 
 const bk=$('bank'),fd=document.createElement('div');fd.id='fd';bk.prepend(fd);
 const wb=document.createElement('div');wb.id='wb';wb.innerHTML='<button id="wt">← Tutup folder</button><b id="wn"></b><button id="wr">Ubah nama</button><button id="wp">Pilih beberapa</button><span id="zp" hidden><select id="wf"></select><button id="zk">Pindahkan soal</button></span>';$('status').before(wb);
@@ -101,8 +101,8 @@ const tabId=Math.random().toString(36).slice(2);setInterval(()=>{if(uj())try{loc
 addEventListener('beforeprint',()=>{if(uj())langgar('Mencoba mencetak soal')});
 setInterval(()=>{if(uj()&&!matchMedia('(max-width:1000px)').matches&&Math.max(outerWidth-innerWidth,outerHeight-innerHeight)>220)langgar('Alat pengembang terbuka')},3000);
 
-const sp=$('sp'),tup=()=>{sp?.classList.add('off');setTimeout(()=>sp?.remove(),500)};if(document.readyState==='complete')setTimeout(tup,400);else addEventListener('load',()=>setTimeout(tup,400));setTimeout(tup,7000);
-const lb=document.createElement('div');lb.id='lb';document.body.append(lb);let nf=0,tb;const ofe=window.fetch;if(ofe)window.fetch=function(){nf++;clearTimeout(tb);tb=setTimeout(()=>lb.classList.add('on'),250);return ofe.apply(this,arguments).finally(()=>{if(--nf<=0){nf=0;clearTimeout(tb);lb.classList.remove('on')}})};
+const sp=$('zsp'),tup=()=>{sp?.classList.add('off');setTimeout(()=>sp?.remove(),500)};if(document.readyState==='complete')setTimeout(tup,400);else addEventListener('load',()=>setTimeout(tup,400));setTimeout(tup,7000);
+const lb=document.createElement('div');lb.id='zlb';document.body.append(lb);let nf=0,tb;const ofe=window.fetch;if(ofe)window.fetch=function(){nf++;clearTimeout(tb);tb=setTimeout(()=>lb.classList.add('on'),250);return ofe.apply(this,arguments).finally(()=>{if(--nf<=0){nf=0;clearTimeout(tb);lb.classList.remove('on')}})};
 const EP=Element.prototype;if(!EP.requestFullscreen&&EP.webkitRequestFullscreen)EP.requestFullscreen=function(){return Promise.resolve(this.webkitRequestFullscreen())};
 if(!document.exitFullscreen&&document.webkitExitFullscreen)document.exitFullscreen=()=>Promise.resolve(document.webkitExitFullscreen());
 if(!('fullscreenElement' in document))Object.defineProperty(document,'fullscreenElement',{get:()=>document.webkitFullscreenElement});
@@ -110,4 +110,8 @@ document.addEventListener('webkitfullscreenchange',()=>document.dispatchEvent(ne
 document.addEventListener('paste',e=>{if(uj())e.preventDefault()},true);
 addEventListener('beforeunload',e=>{if(uj()){e.preventDefault();e.returnValue=''}});
 const cpb=window.cekPeramban;if(typeof cpb==='function')window.cekPeramban=function(){return navigator.webdriver?'Peramban otomatis tidak diizinkan.':cpb.apply(this,arguments)};
+
+const zh=document.createElement('section');zh.id='zhero';zh.innerHTML='<img class="mk" src="maskot.png" alt="Maskot Zenova" width="150" height="217"><h1>Zenova CBT</h1><p>Platform try out dan latihan soal TKA yang rapi, aman, dan menyenangkan.</p>';zh.style.display='none';evt.before(zh);
+let bf=0,tm=0;setInterval(()=>{if(!uj()||ex.kunci){bf=0;return}if(!document.hasFocus()){if(++bf>=2){bf=-2;langgar('Meninggalkan halaman ujian')}}else bf=0;if(screen.isExtended&&!tm){tm=1;langgar('Terdeteksi lebih dari satu layar')}},1000);
+document.addEventListener('keydown',e=>{if(uj()&&(e.key==='Meta'||e.key==='OS'||e.key==='ContextMenu'))langgar('Menekan tombol sistem')},true);
 })();
