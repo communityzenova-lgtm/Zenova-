@@ -44,7 +44,7 @@ const css2=document.createElement('style');css2.textContent=`#ghd{z-index:8}#gq{
 #gmap{padding-bottom:92px}#gmc{height:80px;width:auto;cursor:pointer;filter:drop-shadow(0 4px 8px #0006)}#gmc.hi{animation:gb .45s 3}
 #gmb{flex:1;position:relative;background:#fff;color:#0b2a5a;border-radius:16px;padding:8px 12px;font-weight:700;font-size:clamp(.85rem,2.6vw,1.05rem);line-height:1.3}#gmb::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:#fff}
 #ghd button{height:40px!important;min-height:40px!important;max-height:40px!important;flex:none!important;padding:0 12px!important;white-space:nowrap;line-height:1!important}.glogo{min-width:0}.glogo span{white-space:nowrap}
-@media(max-width:480px){.glogo span{white-space:normal;line-height:1.05;font-size:.8rem;max-width:84px}#ghd{padding:6px}.gbt{gap:4px}#ghd button{padding:0 9px!important}}
+
 #gm button{margin:0!important}.gqi{max-width:760px}#ga{display:grid;gap:16px}.gnv,.stp{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}.gnv button,.stp button{min-width:96px}
 .gqt{font-size:clamp(1.2rem,3.4vw,1.55rem)}.bk,.pr{font-size:clamp(1.1rem,3vw,1.35rem)}.sp{font-size:1.05rem}.gh{font-size:clamp(.9rem,2.8vw,1.05rem)}
 .gin{margin:0;font-size:1.2rem;font-weight:700;background:#ffffff1f;border-radius:12px;padding:10px;text-align:center}.gwarn{color:#ffd54a;font-weight:700;margin:0}
@@ -52,7 +52,28 @@ const css2=document.createElement('style');css2.textContent=`#ghd{z-index:8}#gq{
 .gpp{position:fixed;left:50%;top:36%;transform:translateX(-50%);font-size:2.2rem;font-weight:900;color:#ffd54a;text-shadow:0 3px 0 #0b2a5a;z-index:25;animation:gu .9s ease-out forwards;pointer-events:none}@keyframes gu{to{transform:translate(-50%,-70px);opacity:0}}
 .bk.ok,.pr.ok{animation:pp .45s}@keyframes pp{50%{transform:scale(1.05)}}
 .kf{position:fixed;top:-14px;width:10px;height:14px;z-index:25;pointer-events:none;animation:kj linear forwards}@keyframes kj{to{transform:translateY(108vh) rotate(720deg)}}
-.gcard th{white-space:nowrap}#gm .gav3{display:flex;gap:10px;justify-content:center}#gm .gav3 button{display:grid;justify-items:center;gap:4px;height:auto!important;min-height:0!important;padding:10px!important;max-height:none!important}#gm .gav3 .sel{outline:3px solid #ffd54a}@media(max-width:430px){.glogo span{display:none}}`;document.head.append(css2);
+.gcard th{white-space:nowrap}#gm .gav3{display:flex;gap:10px;justify-content:center}#gm .gav3 button{display:grid;justify-items:center;gap:4px;height:auto!important;min-height:0!important;padding:10px!important;max-height:none!important}#gm .gav3 .sel{outline:3px solid #ffd54a}`;document.head.append(css2);
+const css3=document.createElement('style');css3.textContent=`
+#gm{background:linear-gradient(#7fe0f5,#2a8fd6 60%,#1b5fa8)}
+#gmap{position:absolute;inset:0;padding:0}#gmap>svg{position:absolute;inset:0;width:100%;height:100%}
+#ghd{top:8px;left:8px;right:8px;height:auto;padding:8px 10px;border-radius:22px;background:linear-gradient(135deg,#0b2a5aee,#15478ccc);box-shadow:0 8px 24px #0b2a5a66,inset 0 1px 0 #ffffff30;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff26}
+.glogo{gap:10px;min-width:0;flex:1}
+.glogo img{height:44px;width:auto;border-radius:12px;background:#ffffff1a;padding:2px;box-shadow:0 0 0 2px #ffd54a55}
+.glogo span{display:block;font-family:"Trebuchet MS",system-ui,sans-serif;font-weight:900;letter-spacing:.3px;line-height:1.05;font-size:clamp(.82rem,3.2vw,1.2rem);background:linear-gradient(90deg,#fff,#ffd54a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;white-space:normal}
+.gbt{gap:6px;flex:none}
+#ghd .gbt button{width:auto!important;height:40px!important;min-height:40px!important;border-radius:999px!important;border:1px solid #ffffff40!important;background:linear-gradient(#ffffff2e,#ffffff10)!important;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff55!important;font-size:1rem!important;padding:0 12px!important}
+#ghd .gbt button#gb-x{background:linear-gradient(#ff7a7a,#d93a3a)!important;border-color:#ffffff66!important;font-weight:800;box-shadow:0 4px 0 #8a1f1f!important}
+#gft{height:auto;padding:8px 12px 12px;background:none;align-items:flex-end}
+#gmc{height:112px;width:auto;flex:none;cursor:pointer;animation:gfl 2.6s ease-in-out infinite;filter:drop-shadow(0 0 14px #ffd54acc) drop-shadow(0 8px 10px #0008)}
+@keyframes gfl{50%{transform:translateY(-8px) rotate(-2deg)}}
+#gmb{margin-bottom:26px;border-radius:20px;padding:12px 16px;background:linear-gradient(#ffffff,#eef6ff);box-shadow:0 8px 0 #9bb8d8,0 12px 24px #0b2a5a55;font-size:clamp(.9rem,2.8vw,1.1rem);color:#0b2a5a;border:3px solid #ffd54a}
+#gmb::before{left:-14px;top:auto;bottom:18px;margin:0;border-width:10px;border-right-color:#ffd54a}
+#gmb::after{content:"";position:absolute;left:-10px;bottom:20px;border:8px solid transparent;border-left:0;border-right-color:#fff}
+#gmc.hi{animation:gfl 2.6s ease-in-out infinite,gb .4s 3}
+.nd circle{transition:transform .2s}.nd:hover circle{transform-origin:center}
+@media(max-width:520px){#gmc{height:92px}.glogo img{height:36px}#ghd .gbt button{padding:0 9px!important;font-size:.9rem!important}}
+`;document.head.append(css3);
+
 
 
 const A=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac};
@@ -82,7 +103,7 @@ function pilihAvatar(){if(!gm)return;const d=mdl(`<h2 style="margin:0">Pilih Ava
 function keluar(){S.klik();clearInterval(tm);if(document.fullscreenElement)document.exitFullscreen?.();gm?.remove();gm=null;[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Beranda')?.click()}
 
 function peta(){const b=i=>best[POS[i][0]]?.bintang||0,cl=i=>i<3?'#3a7bd5':i<6?'#e8833a':'#c04ad8',T='paint-order="stroke" stroke="#0b2a5a" stroke-width="3" stroke-linejoin="round"';
- let s=`<svg viewBox="0 0 360 760" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8be6f7"/><stop offset="1" stop-color="#2a8fd6"/></linearGradient></defs><rect width="360" height="760" fill="url(#sea)"/>
+ let s=`<svg viewBox="0 0 360 760" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8be6f7"/><stop offset="1" stop-color="#2a8fd6"/></linearGradient></defs><rect width="360" height="760" fill="url(#sea)"/>
 <text x="20" y="76" font-size="30" opacity=".85">☁️</text><text x="300" y="52" font-size="26" opacity=".7">☁️</text><text x="30" y="530" font-size="24">⛵</text><text x="322" y="572" font-size="22">🐬</text>
 <ellipse cx="180" cy="654" rx="168" ry="80" fill="#f3d9a0"/><ellipse cx="180" cy="647" rx="154" ry="68" fill="#8fd16a"/>
 <ellipse cx="180" cy="387" rx="172" ry="102" fill="#f3d9a0"/><ellipse cx="180" cy="380" rx="158" ry="90" fill="#4fbf7f"/>
