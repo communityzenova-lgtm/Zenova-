@@ -89,6 +89,24 @@ const css4=document.createElement('style');css4.textContent=`
 .gbar{background:#ffffff33}
 @media(max-width:520px){#gft{height:132px}#gmc{height:98px}#gmap,#gq{bottom:132px}#gmb{margin-bottom:22px}}
 `;document.head.append(css4);
+const css5=document.createElement('style');css5.textContent=`
+#ghd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;top:8px;left:8px;right:8px;height:auto;padding:8px 10px;border-radius:22px;background:linear-gradient(135deg,#0b2a5af2,#15478ccc);box-shadow:0 8px 24px #0b2a5a66,inset 0 1px 0 #ffffff30;border:1px solid #ffffff26;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.glogo{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
+.glogo img{width:36px;height:36px;flex:none;object-fit:contain;border-radius:50%;background:#ffffff1f;padding:2px;box-shadow:0 0 0 2px #ffd54a66}
+.glogo span{display:block;white-space:nowrap;font-family:"Trebuchet MS",system-ui,sans-serif;font-weight:900;font-size:clamp(.78rem,3.2vw,1.05rem);line-height:1.08;letter-spacing:.2px;background:linear-gradient(90deg,#fff,#ffe27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gbt{flex:none;display:flex;flex-wrap:nowrap;gap:5px;align-items:center}
+#ghd .gbt button{width:auto!important;min-width:0!important;height:34px!important;min-height:34px!important;max-height:34px!important;padding:0 9px!important;margin:0!important;border-radius:999px!important;border:1px solid #ffffff3d!important;background:linear-gradient(#ffffff2e,#ffffff12)!important;color:#fff!important;font-size:.95rem!important;line-height:1!important;box-shadow:inset 0 1px 0 #ffffff55!important;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+#ghd .gbt button#gb-x{background:linear-gradient(#ff7b7b,#d93a3a)!important;border-color:#ffffff66!important;box-shadow:0 3px 0 #8a1f1f!important;font-weight:800}
+.klt{font-style:normal;font-size:.85rem}
+@media(max-width:519px){.klt{display:none}}
+#gft{height:112px;padding:0 10px 8px;background:none;align-items:flex-end;gap:8px;pointer-events:none}
+#gft>*{pointer-events:auto}
+#gmc{height:92px;width:auto;margin:0;flex:none}
+#gmb{flex:0 1 auto;margin:0 0 12px;max-width:min(64vw,320px);padding:8px 12px;border-radius:16px;font-size:clamp(.78rem,2.7vw,.95rem);line-height:1.3;background:rgba(255,255,255,.93);border:2px solid #ffd54a;box-shadow:0 6px 16px #0b2a5a33;color:#0b2a5a}
+#gmap{inset:0 0 112px 0}
+#gq{bottom:112px}
+@media(max-width:520px){#gft{height:104px}#gmc{height:80px}#gmap{inset:0 0 104px 0}#gq{bottom:104px}#gmb{margin-bottom:10px}}
+`;document.head.append(css5);
 
 
 
@@ -108,7 +126,7 @@ async function muat(){try{const{data:{user}}=await db.auth.getUser();uid=user?.i
 
 window.bukaGame=async()=>{if($('gm'))return;A();S.klik();try{document.documentElement.requestFullscreen?.()}catch(e){}
  gm=document.createElement('div');gm.id='gm';
- gm.innerHTML=`<div id="gmap"></div><div id="ghd"><div class="glogo"><img src="maskot.png" alt=""><span>Zenova Game Mode</span></div><div class="gbt"><button id="gb-av" aria-label="Pilih avatar">👤</button><button id="gb-lb" aria-label="Leaderboard">🏆</button>${guru()?'<button id="gb-gr" aria-label="Dasbor guru">📊</button>':''}<button id="gb-mu" aria-label="Suara">${mute?'🔇':'🔊'}</button><button id="gb-x" aria-label="Keluar dari Game Mode">✕ Keluar</button></div></div><div id="gft"><img id="gmc" src="maskot.png" alt="Maskot Zenova"><div id="gmb"></div></div><div id="gcl"><i class="cl"></i><i class="cr"></i></div><div id="gl"><img src="maskot.png" alt=""><b>Zenova Game Mode</b><span class="gbar"></span></div>`;
+ gm.innerHTML=`<div id="gmap"></div><div id="ghd"><div class="glogo"><img src="maskot.png" alt=""><span>Zenova<br>Game Mode</span></div><div class="gbt"><button id="gb-av" aria-label="Pilih avatar">👤</button><button id="gb-lb" aria-label="Leaderboard">🏆</button>${guru()?'<button id="gb-gr" aria-label="Dasbor guru">📊</button>':''}<button id="gb-mu" aria-label="Suara">${mute?'🔇':'🔊'}</button><button id="gb-x" aria-label="Keluar dari Game Mode" title="Keluar"><b>✕</b><i class="klt"> Keluar</i></button></div></div><div id="gft"><img id="gmc" src="maskot.png" alt="Maskot Zenova"><div id="gmb"></div></div><div id="gcl"><i class="cl"></i><i class="cr"></i></div><div id="gl"><img src="maskot.png" alt=""><b>Zenova Game Mode</b><span class="gbar"></span></div>`;
  document.body.append(gm);
  $('gb-x').onclick=keluar;$('gmc').onclick=()=>{S.klik();bicara(pil(TIPS))};$('gb-av').onclick=()=>{S.klik();pilihAvatar()};$('gb-lb').onclick=()=>{S.klik();papan()};if($('gb-gr'))$('gb-gr').onclick=()=>{S.klik();dasbor()};
  $('gb-mu').onclick=e=>{mute=!mute;localStorage.zmute=mute?'1':'0';e.currentTarget.textContent=mute?'🔇':'🔊';S.klik()};
