@@ -10,14 +10,14 @@ let tab='Beranda',peran='';
 function atur(){
  const ujian=$('dash').hidden&&$('auth').hidden,masuk=!$('dash').hidden;document.body.classList.toggle('ujian',ujian);
  const g=$('peran').textContent.includes('admin'),p=masuk?(g?'g':'s'):'';
- if(p!==peran){peran=p;tab='Beranda';menu.innerHTML='';if(p)(g?['Beranda','Bank soal','Paket','Catatan','Kisi-kisi','Blog','Perpustakaan','Latihan soal','Event Mendatang']:['Beranda','Ujian','Kisi-kisi','Blog','Perpustakaan','Latihan soal','Event Mendatang']).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pilih(t);menu.append(b)})}
+ if(p!==peran){peran=p;tab='Beranda';menu.innerHTML='';if(p)(g?['Beranda','Bank soal','Paket','Catatan','Kisi-kisi','Blog','Perpustakaan','Latihan soal','Event Mendatang','Mode Game']:['Beranda','Ujian','Kisi-kisi','Blog','Perpustakaan','Latihan soal','Event Mendatang','Mode Game']).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pilih(t);menu.append(b)})}
  menu.style.display=masuk?'':'none';[...menu.children].forEach(b=>b.classList.toggle('on',b.textContent===tab));
  const lihat=(el,y)=>{if(el)el.style.display=y?'':'none'},baca=['Blog','Perpustakaan','Latihan soal'].includes(tab);
  lihat($('bank'),masuk&&g&&tab==='Bank soal');lihat($('pp'),baca);lihat($('ev'),masuk&&tab==='Event Mendatang');
  const k=$('lk').querySelectorAll(':scope>.k');lihat(k[0],tab==='Beranda');lihat(k[1],tab==='Kisi-kisi');lihat(k[2],tab==='Paket');lihat(k[3],tab==='Paket');
  lihat($('ub'),ujian||(masuk&&(tab==='Paket'||tab==='Ujian')));if(g)[...$('ub').children].forEach((c,i)=>lihat(c,i===0));
  lihat(panel,masuk&&g&&tab==='Paket');lihat($('lg'),masuk&&g&&tab==='Catatan');lihat($('pb'),masuk&&!g&&tab==='Ujian')}
-function pilih(t){tab=t;const s=$('pp').querySelector('#jn');if([...s.options].some(o=>o.value===t)){s.value=t;s.onchange()}if(t==='Ujian')window.segar?.();if(t==='Event Mendatang')window.muatEvent?.();if(t==='Catatan')window.bukaLog();if(t==='Paket')setTimeout(daftar);atur();
+function pilih(t){tab=t;const s=$('pp').querySelector('#jn');if([...s.options].some(o=>o.value===t)){s.value=t;s.onchange()}if(t==='Ujian')window.segar?.();if(t==='Event Mendatang')window.muatEvent?.();if(t==='Mode Game')window.bukaGame?.();if(t==='Catatan')window.bukaLog();if(t==='Paket')setTimeout(daftar);atur();
  const m=document.querySelector('main');m.classList.remove('muncul');void m.offsetWidth;m.classList.add('muncul')}
 setInterval(atur,800);
 let sibuk=false,hapus='';
