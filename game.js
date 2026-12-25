@@ -73,6 +73,23 @@ const css3=document.createElement('style');css3.textContent=`
 .nd circle{transition:transform .2s}.nd:hover circle{transform-origin:center}
 @media(max-width:520px){#gmc{height:92px}.glogo img{height:36px}#ghd .gbt button{padding:0 9px!important;font-size:.9rem!important}}
 `;document.head.append(css3);
+const css4=document.createElement('style');css4.textContent=`
+#gmap{bottom:150px;inset:0 0 150px 0}#gmap>svg{position:absolute;inset:0;height:100%}
+#gq{bottom:150px}
+#gft{height:150px;padding:0 12px 10px;background:linear-gradient(#0b2a5a00,#0b2a5acc 55%,#0b2a5af2);align-items:flex-end;gap:12px}
+#gmc{height:120px;margin-bottom:-4px}
+#gmb{margin-bottom:34px;max-width:calc(100% - 150px)}
+#gmc.senang{animation:gmJump .7s ease-out 2,gmGlow 1.2s ease-in-out infinite}
+#gmc.sedih{animation:gmDroop 1.4s ease-in-out 1;filter:grayscale(.35) drop-shadow(0 8px 10px #0008)}
+#gmc.semangat{animation:gfl 2.6s ease-in-out infinite}
+@keyframes gmJump{30%{transform:translateY(-30px) scale(1.08)}60%{transform:translateY(0) scale(.96)}100%{transform:none}}
+@keyframes gmGlow{50%{filter:drop-shadow(0 0 26px #ffe066) drop-shadow(0 0 8px #fff) drop-shadow(0 8px 10px #0008)}}
+@keyframes gmDroop{40%{transform:translateY(8px) rotate(8deg)}70%{transform:translateY(4px) rotate(-4deg)}}
+#gmc.hi{animation:gb .35s 2}
+.gbar{background:#ffffff33}
+@media(max-width:520px){#gft{height:132px}#gmc{height:98px}#gmap,#gq{bottom:132px}#gmb{margin-bottom:22px}}
+`;document.head.append(css4);
+
 
 
 
@@ -82,7 +99,7 @@ const tn=(f,d=.15,t='sine',v=.25,w=0,f2)=>{if(mute)return;const c=A();if(!c)retu
 const S={klik:()=>tn(660,.07,'triangle',.22),awan:()=>{tn(180,1.4,'sawtooth',.08,0,420);tn(240,1.4,'sine',.12,.1,520)},lompat:()=>tn(380,.14,'square',.12,0,720),benar:()=>[523,659,784,1047].forEach((f,i)=>tn(f,.16,'triangle',.3,i*.08)),salah:()=>tn(300,.3,'sine',.28,0,190),warn:()=>tn(1000,.08,'square',.15),habis:()=>[500,400,300].forEach((f,i)=>tn(f,.22,'sawtooth',.2,i*.14)),bintang:i=>[0,1,2].forEach(k=>tn(784+i*220+k*4,.3,'triangle',.3,k?.05:0)),menang:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tn(f,.22,'triangle',.3,i*.12)),stamp:()=>{tn(140,.12,'square',.3,0,90);tn(520,.1,'triangle',.2,.05)}};
 const ts=m=>{if(!gm)return;const d=document.createElement('div');d.className='gts';d.textContent=m;gm.append(d);setTimeout(()=>d.remove(),3400)};
 const pil=a=>a[Math.floor(Math.random()*a.length)],TIPS=['Selesaikan satu pos dengan ★★★ untuk membuka pos berikutnya!','Semakin cepat menjawab, semakin besar poin kecepatannya.','Jawab beruntun untuk membuat combo 🔥!','Ketuk aku kapan saja kalau butuh petunjuk.'];let bt;
-const bicara=(t,ms=4500)=>{const b=$('gmb'),m=$('gmc');if(!b)return;b.textContent=t;m.classList.remove('hi');void m.offsetWidth;m.classList.add('hi');clearTimeout(bt);bt=setTimeout(()=>{if($('gmb'))$('gmb').textContent=pil(TIPS)},ms)};
+const bicara=(t,ms=4500)=>{const b=$('gmb'),m=$('gmc');if(!b)return;b.textContent=t;m.classList.remove('hi','senang','sedih','semangat');void m.offsetWidth;m.classList.add(/Jangan|Tidak apa|Hampir|habis|Butuh|Ayo coba|Ulangi/.test(t)?'sedih':/Hebat|Mantap|Keren|Sempurna|Bagus|Combo|Luar biasa|Pos berikutnya|Tinggal|Keren|🎉|⭐|🌟/.test(t)?'senang':'semangat');clearTimeout(bt);bt=setTimeout(()=>{if($('gmb'))$('gmb').textContent=pil(TIPS)},ms)};
 const konfeti=el=>{for(let k=0;k<44;k++){const c=document.createElement('i');c.className='kf';c.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 60%);animation-delay:${Math.random()*.8}s;animation-duration:${1.8+Math.random()*1.4}s`;el.append(c)}setTimeout(()=>el.querySelectorAll('.kf').forEach(x=>x.remove()),4200)};
 const tex=r=>{if(window.katex)r.querySelectorAll('.tex').forEach(e=>{try{katex.render(e.dataset.tex||'',e,{throwOnError:false,displayMode:e.dataset.mode==='d'})}catch(x){}})};
 
