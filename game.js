@@ -128,9 +128,20 @@ const css6=document.createElement('style');css6.textContent=`
 #gq #gb-x{margin:0 0 12px auto!important}
 .gexp{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#0b2a5a99;color:#fff;font-size:.95rem;line-height:1.45;border-left:4px solid #ffd54a}
 @media(max-width:520px){#gft{height:100px}#gmc{height:76px}#gmap{inset:0 0 100px 0}#gb-x{padding:0 10px!important;font-size:.85rem!important}}
-#ep>.c{display:flex;flex-direction:column;gap:10px}
-#ep>.c #et{order:-1;align-self:flex-end;position:sticky;top:8px;bottom:auto;width:auto!important;min-width:0!important;padding:8px 16px;z-index:3}
+
+
 `;document.head.append(css6);
+const css7=document.createElement('style');css7.textContent=`
+#ep>.c{display:block!important}
+#ep>.c .eh{position:sticky;top:-16px;z-index:6;margin:-16px 0 12px;padding:16px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#07172d;border-bottom:1px solid #ffffff1f}
+#ep>.c .eh h3{margin:0;font-size:1.1rem}
+#ep>.c #et{position:static!important;order:0;align-self:auto;width:auto!important;min-width:0!important;margin:0;padding:8px 16px;border-radius:999px;box-shadow:0 3px 0 #0b3d8a}
+#ep>.c #es{position:sticky;bottom:0;z-index:5;margin:12px 0 0;box-shadow:0 -12px 18px #07172d}
+#gq{padding-top:72px}
+#gb-x{background:linear-gradient(#ff7b7b,#d93a3a)!important;border:1px solid #ffffff66!important;box-shadow:0 4px 0 #8a1f1f!important;color:#fff!important;font-weight:800}
+.klt{display:inline!important}
+#wb b{order:-1;flex:1 1 100%;font-size:.98rem;line-height:1.3;padding:2px 2px 0;word-break:break-word}
+`;document.head.append(css7);
 
 
 
@@ -150,7 +161,7 @@ async function muat(){try{const{data:{user}}=await db.auth.getUser();uid=user?.i
 
 window.bukaGame=async()=>{if($('gm'))return;A();S.klik();try{document.documentElement.requestFullscreen?.()}catch(e){}
  gm=document.createElement('div');gm.id='gm';
- gm.innerHTML=`<div id="gmap"></div><div id="ghd"><div class="glogo"><img src="maskot.png" alt=""><span>Zenova<br>Game Mode</span></div><div class="gbt"><button id="gb-av" aria-label="Pilih avatar">👤</button><button id="gb-lb" aria-label="Leaderboard">🏆</button>${guru()?'<button id="gb-gr" aria-label="Dasbor guru">📊</button>':''}<button id="gb-mu" aria-label="Suara">${mute?'🔇':'🔊'}</button><button id="gb-x" aria-label="Keluar dari Game Mode" title="Keluar"><b>✕</b><i class="klt"> Keluar</i></button></div></div><div id="gft"><img id="gmc" src="maskot.png" alt="Maskot Zenova"><div id="gmb"></div></div><div id="gcl"><i class="cl"></i><i class="cr"></i></div><div id="gl"><img src="maskot.png" alt=""><b>Zenova Game Mode</b><span class="gbar"></span></div>`;
+ gm.innerHTML=`<div id="gmap"></div><div id="ghd"><div class="glogo"><img src="maskot.png" alt=""><span>Zenova Game Mode</span></div><div class="gbt"><button id="gb-av" aria-label="Pilih avatar">👤</button><button id="gb-lb" aria-label="Leaderboard">🏆</button>${guru()?'<button id="gb-gr" aria-label="Dasbor guru">📊</button>':''}<button id="gb-mu" aria-label="Suara">${mute?'🔇':'🔊'}</button><button id="gb-x" aria-label="Keluar dari Game Mode" title="Keluar"><b>✕</b><i class="klt"> Keluar</i></button></div></div><div id="gft"><img id="gmc" src="maskot.png" alt="Maskot Zenova"><div id="gmb"></div></div><div id="gcl"><i class="cl"></i><i class="cr"></i></div><div id="gl"><img src="maskot.png" alt=""><b>Zenova Game Mode</b><span class="gbar"></span></div>`;
  document.body.append(gm);
  FT=$('gft');FT.append($('gb-x'));$('gb-x').onclick=keluar;$('gmc').onclick=()=>{S.klik();bicara(pil(TIPS))};$('gb-av').onclick=()=>{S.klik();pilihAvatar()};$('gb-lb').onclick=()=>{S.klik();papan()};if($('gb-gr'))$('gb-gr').onclick=()=>{S.klik();dasbor()};
  $('gb-mu').onclick=e=>{mute=!mute;localStorage.zmute=mute?'1':'0';e.currentTarget.textContent=mute?'🔇':'🔊';S.klik()};
@@ -241,4 +252,6 @@ async function dasbor(){const d=mdl('<h2 style="margin:0">📊 Dasbor Guru</h2><
  const isi=()=>{const v=$('gfs').value;$('gfa').innerHTML=v?detail(v):semua();$('gfa').querySelectorAll('[data-u]').forEach(t=>t.onclick=()=>{$('gfs').value=t.dataset.u;isi()})};
  $('gfs').onchange=isi;isi();
  d.querySelector('#gks').onclick=()=>{localStorage.zkat='Game · Bilangan';keluar();setTimeout(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Bank soal')?.click(),300)}}
+
+setInterval(()=>{const b=document.getElementById('bank');if(!b)return;[...b.children].forEach(el=>{if(el.tagName==='IFRAME'||el.tagName==='SELECT')return;const kosong=!el.textContent.trim()&&!el.querySelector('button,select,input,iframe,textarea');if(kosong){el.style.display='none';el.dataset.zk='1'}else if(el.dataset.zk){el.style.display='';delete el.dataset.zk}})},1000);
 })();
