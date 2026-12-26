@@ -112,4 +112,7 @@ async function profilSimpan(uid,usernameAsal){
   msg('Profil tersimpan.');
   if(username!==usernameAsal)document.getElementById('zdf-prof')?.querySelector('#zdf-prof-body')?.setAttribute('data-asal',username);
 }
+
+// tombol Profil saya di beranda (selalu terlihat setelah login)
+(()=>{const d=document.getElementById('dash');if(d&&!document.getElementById('zb-prof')){const t=document.createElement('button');t.id='zb-prof';t.type='button';t.textContent='Profil saya';t.style.cssText='margin-top:12px;width:100%;max-width:520px;min-height:46px;border-radius:14px;font-weight:700';t.onclick=()=>window.bukaProfil?.();d.append(t)}})();
 })();

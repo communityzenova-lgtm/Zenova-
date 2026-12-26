@@ -10,7 +10,7 @@ let tab='Beranda',peran='';
 function atur(){
  const ujian=$('dash').hidden&&$('auth').hidden,masuk=!$('dash').hidden;document.body.classList.toggle('ujian',ujian);
  const g=$('peran').textContent.includes('admin'),p=masuk?(g?'g':'s'):'';
- if(p!==peran){peran=p;tab='Beranda';menu.innerHTML='';if(p)(g?['Beranda','Bank soal','Paket','Catatan','Kisi-kisi','Blog','Perpustakaan','Latihan soal','Event Mendatang','Mode Game','Profil']:['Beranda','Ujian','Kisi-kisi','Blog','Perpustakaan','Latihan soal','Event Mendatang','Mode Game','Profil']).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pilih(t);menu.append(b)})}
+ if(p!==peran){peran=p;tab='Beranda';menu.innerHTML='';if(p)(g?['Beranda','Profil','Bank soal','Paket','Catatan','Kisi-kisi','Blog','Perpustakaan','Latihan soal','Event Mendatang','Mode Game']:['Beranda','Profil','Ujian','Kisi-kisi','Blog','Perpustakaan','Latihan soal','Event Mendatang','Mode Game']).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pilih(t);menu.append(b)})}
  menu.style.display=masuk?'':'none';[...menu.children].forEach(b=>b.classList.toggle('on',b.textContent===tab));
  const lihat=(el,y)=>{if(el)el.style.display=y?'':'none'},baca=['Blog','Perpustakaan','Latihan soal'].includes(tab);
  lihat($('bank'),masuk&&g&&tab==='Bank soal');lihat($('pp'),baca);lihat($('ev'),masuk&&tab==='Event Mendatang');
