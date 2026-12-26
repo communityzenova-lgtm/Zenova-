@@ -168,7 +168,7 @@ const css9=document.createElement('style');css9.textContent=`
 const css10=document.createElement('style');css10.textContent=`
 #dash,#bank,#pp,#dp{max-width:780px;margin-left:auto;margin-right:auto}
 #dash{padding-bottom:24px}
-#keluar{display:block;width:100%;margin-top:28px;padding:14px;font-size:1rem;border-radius:16px;background:linear-gradient(#5b7fb8,#2e4f86)!important;box-shadow:0 6px 0 #1b3360!important}
+#keluar{display:block;width:100%;max-width:780px;margin:28px auto 16px;padding:14px;font-size:1rem;border-radius:16px;background:linear-gradient(#5b7fb8,#2e4f86)!important;box-shadow:0 6px 0 #1b3360!important}
 `;document.head.append(css10);
 
 
@@ -285,5 +285,5 @@ setInterval(()=>{const b=document.getElementById('bank');if(!b)return;[...b.chil
 
 let zdl='';setInterval(()=>{const b=document.getElementById('bank'),S=window.SEMUA;if(!b||!S||b.hidden)return;let d=document.getElementById('zdiag');if(!d){d=document.createElement('details');d.id='zdiag';b.insertBefore(d,document.getElementById('fd')||null)}const key=S.map(r=>r.mapel+':'+((r.isi||[]).length)).join('|');if(key===zdl)return;zdl=key;d.textContent='';const s=document.createElement('summary');s.textContent='Semua folder di database ('+S.length+')';d.append(s);const ul=document.createElement('ul');S.forEach(r=>{const li=document.createElement('li');li.textContent=r.mapel+' — '+((r.isi||[]).length)+' soal';ul.append(li)});d.append(ul)},1500);
 
-setInterval(()=>{const d=document.getElementById('dash'),k=document.getElementById('keluar');if(d&&k&&!d.hidden&&d.lastElementChild!==k)d.append(k)},800);
+setInterval(()=>{const d=document.getElementById('dash'),k=document.getElementById('keluar'),m=document.querySelector('main');if(!d||!k||!m)return;if(m.lastElementChild!==k)m.append(k);k.style.display=d.hidden?'none':'';},600);
 })();

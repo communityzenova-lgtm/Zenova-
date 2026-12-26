@@ -17,7 +17,7 @@ function atur(){
  const k=$('lk').querySelectorAll(':scope>.k');lihat(k[0],tab==='Beranda');lihat(k[1],tab==='Kisi-kisi');lihat(k[2],tab==='Paket');lihat(k[3],tab==='Paket');
  lihat($('ub'),ujian||(masuk&&(tab==='Paket'||tab==='Ujian')));if(g)[...$('ub').children].forEach((c,i)=>lihat(c,i===0));
  lihat(panel,masuk&&g&&tab==='Paket');lihat($('lg'),masuk&&g&&tab==='Catatan');lihat($('pb'),masuk&&!g&&tab==='Ujian')}
-function pilih(t){tab=t;const s=$('pp').querySelector('#jn');if([...s.options].some(o=>o.value===t)){s.value=t;s.onchange()}if(t==='Paket')window.refreshPM?.();if(t==='Ujian')window.segar?.();if(t==='Event Mendatang')window.muatEvent?.();if(t==='Mode Game')window.bukaGame?.();if(t==='Catatan')window.bukaLog();if(t==='Paket')setTimeout(daftar);atur();
+function pilih(t){tab=t;const s=$('pp').querySelector('#jn');if([...s.options].some(o=>o.value===t)){s.value=t;s.onchange()}if(t==='Paket')window.refreshPM?.();if(t==='Bank soal')window.bankKeList?.();if(t==='Ujian')window.segar?.();if(t==='Event Mendatang')window.muatEvent?.();if(t==='Mode Game')window.bukaGame?.();if(t==='Catatan')window.bukaLog();if(t==='Paket')setTimeout(daftar);atur();
  const m=document.querySelector('main');m.classList.remove('muncul');void m.offsetWidth;m.classList.add('muncul')}
 setInterval(atur,800);
 let sibuk=false,hapus='';

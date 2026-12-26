@@ -59,13 +59,14 @@ async function muatEvent(){if(sibuk)return;sibuk=true;
   const{error}=await db.from('event').insert({nama,mulai:new Date(w).toISOString(),lokasi:$('en3').value.trim(),deskripsi:$('en4').value.trim()});say(error?error.message:'Event diterbitkan.');if(!error)muatEvent()};
  ev.querySelectorAll('[data-h]').forEach(b=>{let y=0;b.onclick=async()=>{if(!y){y=1;b.textContent='Tekan lagi untuk menghapus';return}const{error}=await db.from('event').delete().eq('id',b.dataset.h);say(error?error.message:'');muatEvent()}})}
 window.muatEvent=muatEvent;
+window.bankKeList=async()=>{if(bk.classList.contains('ws')){await tn();bk.classList.remove('ws');mode(false);$('ed').srcdoc=''}await muatFolder()};
 const evt=document.createElement('section');evt.id='evt';evt.className='c';evt.style.display='none';$('auth').before(evt);let tgl=0;
 async function tamu(){const{data,error}=await db.from('event').select('*').gte('mulai',new Date(Date.now()-864e5).toISOString()).order('mulai').limit(5);
  evt.innerHTML='<h2>Event Mendatang</h2>'+(error||!data.length?'<div class="hs"><img class="mk sm" src="maskot.png" alt="Maskot Zenova"><p>Belum ada event yang akan datang.</p></div>':data.map(e=>{const t=+new Date(e.mulai);return`<p><b>${esc(e.nama)}</b><br>${new Date(e.mulai).toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'})}${e.lokasi?'<br>'+esc(e.lokasi):''}<br>${t>Date.now()?`Dimulai dalam <b data-hitung="${t}" data-habis="Sedang berlangsung"></b>`:'Sedang berlangsung'}</p>`}).join(''))}
 setInterval(()=>{const t=!$('auth').hidden;evt.style.display=t?'':'none';zh.style.display=t?'':'none';if(t&&!tgl){tgl=1;tamu()}if(!t)tgl=0},1000);
 
 const bk=$('bank'),fd=document.createElement('div');fd.id='fd';bk.prepend(fd);
-const wb=document.createElement('div');wb.id='wb';wb.innerHTML='<button id="wt">← Tutup folder</button><b id="wn"></b><button id="wr">Ubah nama</button><button id="wp">Pilih beberapa</button><span id="zp" hidden><select id="wf"></select><button id="zk">Pindahkan soal</button></span>';$('status').before(wb);
+const wb=document.createElement('div');wb.id='wb';wb.innerHTML='<button id="wt">← Daftar folder</button><b id="wn"></b><button id="wr">Ubah nama</button><button id="wp">Pilih beberapa</button><span id="zp" hidden><select id="wf"></select><button id="zk">Pindahkan soal</button></span>';$('status').before(wb);
 let semua=[],pil=new Set(),modePil=false,lp;const D=()=>$('ed').contentDocument,tn=async()=>{if(typeof tunda!=='undefined'&&tunda)await tunda()};
 const KAT=[...$('mapel').options].map(o=>o.value),JJ=[...new Set(KAT.map(k=>k.split(' · ')[0]))];window.KAT=KAT.filter(k=>!k.startsWith('Game · '));let kat=localStorage.getItem('zkat');if(!KAT.includes(kat))kat=KAT[0];
 const lab=k=>k===kat?'Folder utama':(k.startsWith(kat+' / ')?k.slice(kat.length+3):k);
