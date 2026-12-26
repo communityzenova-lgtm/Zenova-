@@ -231,4 +231,19 @@ async function dasbor(){const d=mdl('<h2 style="margin:0">📊 Dasbor Guru</h2><
  const isi=()=>{const v=$('gfs').value;$('gfa').innerHTML=v?detail(v):semua();$('gfa').querySelectorAll('[data-u]').forEach(t=>t.onclick=()=>{$('gfs').value=t.dataset.u;isi()})};
  $('gfs').onchange=isi;isi();
  d.querySelector('#gks').onclick=()=>{localStorage.zkat='Game · Bilangan';keluar();setTimeout(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Bank soal')?.click(),300)}}
+
+let zrows=null,zerr='',zload=0,zbk='';
+const zesc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+async function zmuat(){if(zload)return;zload=1;try{const{data,error}=await db.from('bank_soal').select('mapel,isi').order('mapel');zerr=error?(error.message||'galat tidak diketahui'):'';zrows=data||[]}catch(e){zerr=String((e&&e.message)||e);zrows=zrows||[]}zload=0;zbk='';}
+setInterval(()=>{const b=document.getElementById('bank'),fd=document.getElementById('fd');if(!b||!fd)return;if(b.classList.contains('ws')||!b.getClientRects().length)return;if(zrows===null)zmuat();if(zrows===null)return;const S=zrows;const key=S.map(r=>r.mapel+':'+((r.isi||[]).length)).join('|')+'#'+zerr;if(key===zbk&&fd.querySelector('[data-zb]'))return;zbk=key;
+const grp={};S.forEach(r=>{const gk=String(r.mapel).split(' / ')[0];(grp[gk]=grp[gk]||[]).push(r)});
+let h='<div data-zb="1"><h2>Bank soal</h2><div id="zst" class="zst">'+(zerr?'Gagal memuat: '+zesc(zerr):'Dimuat '+S.length+' folder dari database.')+' <button id="zrl" class="zrl">⟳ Muat ulang</button></div><button id="zbt" class="fk zbt">+ Tambah folder</button>';
+Object.keys(grp).sort().forEach(gk=>{h+='<h3 class="zg">'+zesc(gk)+'</h3><div class="fg">';grp[gk].sort((x,y)=>String(x.mapel).localeCompare(String(y.mapel))).forEach(r=>{const q=r.isi||[],t=q.reduce((a,x)=>a+(+x.point||0),0),lab=r.mapel===gk?'Folder utama':String(r.mapel).slice(gk.length+3);h+='<button class="fk" data-zf="'+zesc(r.mapel)+'"><span class="fi">📁</span><b>'+zesc(lab)+'</b><small>Total poin: '+t+' dari '+q.length+' soal'+(t===100?' ✓':'')+'</small></button>'});h+='</div>'});
+if(!S.length&&!zerr)h+='<p>Belum ada folder. Tekan + Tambah folder.</p>';
+h+='</div>';fd.innerHTML=h;
+const tb=fd.querySelector('#zbt');if(tb)tb.onclick=()=>{const root=(prompt('Nama mapel (contoh: SMP · Matematika)',Object.keys(grp)[0]||'SMP · Matematika')||'').trim();if(!root)return;const n=(prompt('Nama folder (contoh: Try Out 1)')||'').trim();if(!n)return;if(n.includes('/')){say('Nama folder tidak boleh memakai tanda /');return}window.buatFolder(root,n)};
+const rl=fd.querySelector('#zrl');if(rl)rl.onclick=()=>zmuat();
+fd.querySelectorAll('[data-zf]').forEach(x=>x.onclick=()=>window.bukaFolder(x.dataset.zf));
+},700);
+const css11=document.createElement('style');css11.textContent=`#bank{max-width:1100px!important;margin-left:auto!important;margin-right:auto!important}.zg{margin:18px 0 8px;font-size:1.05rem}.zbt{width:100%;min-height:56px;margin:8px 0}.zst{margin:8px 0;padding:10px 14px;border-radius:14px;background:#ffffff14;font-size:.92rem}.zrl{width:auto!important;min-height:34px!important;padding:4px 12px!important;margin-left:8px}`;document.head.append(css11);
 })();
