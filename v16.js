@@ -59,6 +59,9 @@ async function muatEvent(){if(sibuk)return;sibuk=true;
   const{error}=await db.from('event').insert({nama,mulai:new Date(w).toISOString(),lokasi:$('en3').value.trim(),deskripsi:$('en4').value.trim()});say(error?error.message:'Event diterbitkan.');if(!error)muatEvent()};
  ev.querySelectorAll('[data-h]').forEach(b=>{let y=0;b.onclick=async()=>{if(!y){y=1;b.textContent='Tekan lagi untuk menghapus';return}const{error}=await db.from('event').delete().eq('id',b.dataset.h);say(error?error.message:'');muatEvent()}})}
 window.muatEvent=muatEvent;
+window.bankKeList=async()=>{if(bk.classList.contains('ws')){await tn();bk.classList.remove('ws');mode(false);$('ed').srcdoc=''}await muatFolder()};
+window.bukaFolder=bukaFolder;
+window.buatFolder=async(root,n)=>{const k=root+' / '+n;if(semua.some(r=>r.mapel===k)){say('Nama folder sudah ada.');return}const{error}=await db.from('bank_soal').insert({mapel:k,isi:[]});if(error){say('Folder belum dibuat: '+error.message);return}say('Folder "'+n+'" dibuat.');await muatFolder();bukaFolder(k)};
 const evt=document.createElement('section');evt.id='evt';evt.className='c';evt.style.display='none';$('auth').before(evt);let tgl=0;
 async function tamu(){const{data,error}=await db.from('event').select('*').gte('mulai',new Date(Date.now()-864e5).toISOString()).order('mulai').limit(5);
  evt.innerHTML='<h2>Event Mendatang</h2>'+(error||!data.length?'<div class="hs"><img class="mk sm" src="maskot.png" alt="Maskot Zenova"><p>Belum ada event yang akan datang.</p></div>':data.map(e=>{const t=+new Date(e.mulai);return`<p><b>${esc(e.nama)}</b><br>${new Date(e.mulai).toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'})}${e.lokasi?'<br>'+esc(e.lokasi):''}<br>${t>Date.now()?`Dimulai dalam <b data-hitung="${t}" data-habis="Sedang berlangsung"></b>`:'Sedang berlangsung'}</p>`}).join(''))}
